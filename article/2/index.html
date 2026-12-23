@@ -331,13 +331,52 @@ img{max-width:100%}
  .fb-signedin .fb-btn{margin-left:0}
  .fb-like-btn{padding:0 16px}
 }
+
+/* league nav + schedules 24 Dec 2026 */
+section[id],#leagues,#fixtures{scroll-margin-top:158px}
+.leaguestrip{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 72%,transparent)}
+.leaguestripin{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-top:6px;padding-bottom:6px}
+.leaguestripin::-webkit-scrollbar{display:none}
+.leaguestripin .strip-label{flex:none;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);padding:8px 10px 8px 0}
+html[data-theme=light] .leaguestripin .strip-label{color:#5d8a00}
+.leaguestripin a{flex:none;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.leaguestripin a:hover,.leaguestripin a.on{color:var(--limeink);background:var(--lime)}
+.leaguestripin .strip-extra{display:none}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap}
+.emptybox{grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:24px;color:var(--mut);line-height:1.55}
+.emptybox b{color:var(--ink);font-size:18px}
+.emptybox p{margin:6px 0 0}
+.emptybox a{color:var(--lime);font-weight:900}
+html[data-theme=light] .emptybox a{color:#5d8a00}
+#widget .fixture-row{align-items:flex-start}
+#widget .fixture-when{flex:none;width:82px;color:var(--mut);font-size:11.5px;font-weight:800;line-height:1.35;text-transform:uppercase}
+#widget .fixture-teams{flex:1;min-width:0;font-weight:700;line-height:1.4;overflow-wrap:break-word}
+@media(max-width:1180px){.nav{gap:12px}.links a{padding:9px 8px;font-size:13px}}
+@media(max-width:1020px){.leaguestripin .strip-extra{display:block}section[id],#leagues,#fixtures{scroll-margin-top:132px}}
+@media(max-width:640px){.leaguestripin{padding:5px 14px}.leaguestripin a{padding:9px 12px;min-height:40px;display:flex;align-items:center}.leaguestripin .strip-label{padding-right:6px}#widget .fixture-when{width:74px}}
+
+.matchpanel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.matchtabs{margin-bottom:8px}
+.matchtabs button{min-height:42px;padding:10px 16px;font-size:13px}
+.matchday{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:20px 0 4px}
+html[data-theme=light] .matchday{color:#5d8a00}
+.matchday:first-child{margin-top:6px}
+.fixtureline{display:flex;align-items:center;gap:16px;padding:13px 2px;border-top:1px solid var(--line);min-width:0}
+.fixtureline .when{flex:none;width:118px;color:var(--mut);font-weight:800;font-size:13px;white-space:nowrap}
+.fixtureline .teams{flex:1;min-width:0;font-weight:700;font-size:16px;overflow-wrap:break-word}
+.fixtureline .teams span{color:var(--mut);font-weight:600}
+.matchnote{color:var(--mut);font-size:12.5px;margin:16px 0 0;line-height:1.55}
+section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
+@media(max-width:640px){.matchpanel{padding:16px;border-radius:20px}.matchtabs{margin:0 -16px 4px;padding:0 16px 10px}.fixtureline{gap:10px;padding:12px 0}.fixtureline .when{width:86px;font-size:12px;white-space:normal}.fixtureline .teams{font-size:15px}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
-<nav class="links"><a href="../../#latest">Latest</a><a href="../../#premier">Premier League</a><a href="../../#europe">Champions League</a><a href="../../#transfers">Transfers</a><a href="../../#international">International</a></nav>
+<nav class="links"><a href="../../#latest">Latest</a><a href="../../#league-matches">League Matches</a><a href="../../#europe">Champions League</a><a href="../../#transfers">Transfers</a><a href="../../#international">International</a></nav>
 <div class="actions"><span id="liveViewersPill"><span id="liveViewers">– watching now</span></span>
 <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode">☀</button></div>
-</div></header>
+</div><div class="leaguestrip"><div class="wrap leaguestripin" aria-label="Leagues and competitions"><span class="strip-label">Leagues</span><a href="../../#league-matches-pl">Premier League</a><a href="../../#league-matches-laliga">La Liga</a><a href="../../#league-matches-bundesliga">Bundesliga</a><a href="../../#league-matches-seriea">Serie A</a><a href="../../#league-matches-ligue1">Ligue 1</a><a class="strip-extra" href="../../#europe">Champions League</a><a class="strip-extra" href="../../#transfers">Transfers</a><a class="strip-extra" href="../../#international">International</a><a class="strip-extra" href="../../#fixtures">Fixtures</a></div></div></header>
 <main class="articlewrap">
 <span class="chip">Premier League</span>
 <h1>Alysson's Double at Chelsea Fires Aston Villa Into the Top Seven</h1>
@@ -371,9 +410,9 @@ img{max-width:100%}
 <script>document.getElementById('copyBtn').addEventListener('click',function(){navigator.clipboard.writeText('https://footybusters.dpdns.org/article/2/').then(function(){document.getElementById('copyBtn').textContent='Link copied ✓';});});</script>
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
-<p>All football, one home. Sister site of <a href="https://animebusters.dpdns.org">AnimeBusters</a>.</p></div>
-<div><h4>Competitions</h4><a href="../../#premier">Premier League</a><a href="../../#europe">Champions League</a><a href="../../#international">World Cup</a></div>
-<div><h4>Coverage</h4><a href="../../#latest">Latest news</a><a href="../../#transfers">Transfer centre</a><a href="../../#premier">Match previews</a></div>
+<p>All football, one home — Europe's top five leagues, the Champions League, transfers and the international game. Sister site of <a href="https://animebusters.dpdns.org">AnimeBusters</a>.</p></div>
+<div><h4>Competitions</h4><a href="../../#league-matches-pl">Premier League</a><a href="../../#league-matches-laliga">La Liga</a><a href="../../#league-matches-bundesliga">Bundesliga</a><a href="../../#league-matches-seriea">Serie A</a><a href="../../#league-matches-ligue1">Ligue 1</a><a href="../../#europe">Champions League</a><a href="../../#international">World Cup</a></div>
+<div><h4>Coverage</h4><a href="../../#latest">Latest news</a><a href="../../#transfers">Transfer centre</a><a href="../../#league-matches">League matches &amp; fixtures</a></div>
 <div><h4>Site</h4><a href="../../about/">About us</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy policy</a></div>
 </div><div class="copy"><span>© 2026 FootyBusters. Transfer reports are labelled; done deals only when official.</span><span>Made for fans, everywhere. ⚽</span></div>
 </div></footer>
