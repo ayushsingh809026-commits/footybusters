@@ -369,15 +369,23 @@ html[data-theme=light] .matchday{color:#5d8a00}
 .matchnote{color:var(--mut);font-size:12.5px;margin:16px 0 0;line-height:1.55}
 section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 @media(max-width:640px){.matchpanel{padding:16px;border-radius:20px}.matchtabs{margin:0 -16px 4px;padding:0 16px 10px}.fixtureline{gap:10px;padding:12px 0}.fixtureline .when{width:86px;font-size:12px;white-space:normal}.fixtureline .teams{font-size:15px}}
+.matchtabs[hidden]{display:none}
+.grouptoggle{display:flex;gap:6px;background:var(--bg2,var(--card));border:1px solid var(--line);border-radius:99px;padding:5px;width:max-content;max-width:100%;margin-bottom:16px}
+.grouptoggle button{border:0;background:transparent;color:var(--mut);font-weight:900;font-size:13.5px;padding:10px 18px;border-radius:99px;cursor:pointer;min-height:42px;white-space:nowrap}
+.grouptoggle button.on{background:var(--lime);color:var(--limeink)}
+.cupempty{padding:22px 4px 8px;color:var(--mut);line-height:1.65}
+.cupempty b{color:var(--ink);font-size:17px}
+.cupempty p{margin:8px 0 0}
+@media(max-width:640px){.grouptoggle{width:100%}.grouptoggle button{flex:1;padding:10px 8px}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
-<nav class="links"><a class="on" href="#latest">Latest</a><a href="#league-matches">League Matches</a><a href="#europe">Champions League</a><a href="#transfers">Transfers</a><a href="#international">International</a></nav>
+<nav class="links"><a class="on" href="#latest">Latest</a><a href="#league-matches">Matches</a><a href="#europe">Champions League</a><a href="#transfers">Transfers</a><a href="#international">International</a></nav>
 <div class="actions"><span id="liveViewersPill"><span id="liveViewers">– watching now</span></span>
 <button class="iconbtn" id="searchBtn" aria-label="Search articles">⌕</button>
 <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode">☀</button>
 <button class="subscribe" onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})">Subscribe</button></div>
-</div><div class="leaguestrip"><div class="wrap leaguestripin" aria-label="Leagues and competitions"><span class="strip-label">Leagues</span><a href="#league-matches-pl" data-league-link="pl">Premier League</a><a href="#league-matches-laliga" data-league-link="laliga">La Liga</a><a href="#league-matches-bundesliga" data-league-link="bundesliga">Bundesliga</a><a href="#league-matches-seriea" data-league-link="seriea">Serie A</a><a href="#league-matches-ligue1" data-league-link="ligue1">Ligue 1</a><a class="strip-extra" href="#europe">Champions League</a><a class="strip-extra" href="#transfers">Transfers</a><a class="strip-extra" href="#international">International</a><a class="strip-extra" href="#fixtures">Fixtures</a></div></div><div class="progress"><i id="progress"></i></div></header>
+</div><div class="leaguestrip"><div class="wrap leaguestripin" aria-label="Leagues and competitions"><span class="strip-label">Leagues</span><a href="#league-matches-pl" data-league-link="pl">Premier League</a><a href="#league-matches-laliga" data-league-link="laliga">La Liga</a><a href="#league-matches-bundesliga" data-league-link="bundesliga">Bundesliga</a><a href="#league-matches-seriea" data-league-link="seriea">Serie A</a><a href="#league-matches-ligue1" data-league-link="ligue1">Ligue 1</a><span class="strip-label">Cups</span><a href="#cup-matches-ucl" data-cup-link="ucl">Champions League</a><a href="#cup-matches-europa" data-cup-link="europa">Europa League</a><a href="#cup-matches-facup" data-cup-link="facup">FA Cup</a><a href="#cup-matches-copa" data-cup-link="copa">Copa del Rey</a><a class="strip-extra" href="#transfers">Transfers</a><a class="strip-extra" href="#international">International</a></div></div><div class="progress"><i id="progress"></i></div></header>
 <div class="livebar"><div class="wrap livein" id="liveStrip"></div></div>
 <main class="wrap">
 <div class="ticker"><b>THE WIRE</b><div class="track"><span id="tickerText"></span></div></div>
@@ -392,6 +400,7 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 <button class="tab" data-filter="Serie A">Serie A</button>
 <button class="tab" data-filter="Ligue 1">Ligue 1</button>
 <button class="tab" data-filter="Champions League">Champions League</button>
+<button class="tab" data-filter="Europa League">Europa League</button>
 <button class="tab" data-filter="Transfers">Transfers</button>
 <button class="tab" data-filter="International">International</button>
 </div>
@@ -406,10 +415,16 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 <div class="sechead"><div><h2>Transfer <span>centre</span></h2><p>Done deals, serious talks and rumours — labelled honestly, so you know what to believe.</p></div></div>
 <div class="deals" id="deals"></div></div></section>
 <section id="league-matches"><span id="premier"></span><span id="fixtures"></span>
-<div class="sechead"><div><h2>League <span>matches</span></h2><p>All scheduled fixtures for Europe's top five leagues, league by league — Premier League Boxing Day first, then La Liga, Serie A and Ligue 1 return on 2 January and the Bundesliga on 8 January. All kick-offs GMT.</p></div></div>
+<div class="sechead"><div><h2>Matches</h2><p>Every scheduled fixture that matters — Europe's top five leagues, plus the Champions League, Europa League and the big domestic cups. League by league, cup by cup. All kick-offs GMT.</p></div></div>
 <div class="matchpanel">
-<div class="leaguetabs matchtabs" role="tablist" aria-label="Choose league fixtures">
+<div class="grouptoggle" role="tablist" aria-label="League matches or cup matches">
+<button class="on" data-match-group="leagues">League matches</button><button data-match-group="cups">Cup matches</button>
+</div>
+<div class="leaguetabs matchtabs" id="leagueMatchTabs" role="tablist" aria-label="Choose league fixtures">
 <button class="on" data-match-league="pl">Premier League</button><button data-match-league="laliga">La Liga</button><button data-match-league="bundesliga">Bundesliga</button><button data-match-league="seriea">Serie A</button><button data-match-league="ligue1">Ligue 1</button>
+</div>
+<div class="leaguetabs matchtabs" id="cupMatchTabs" role="tablist" aria-label="Choose cup fixtures" hidden>
+<button class="on" data-match-cup="ucl">Champions League</button><button data-match-cup="europa">Europa League</button><button data-match-cup="conference">Conference League</button><button data-match-cup="facup">FA Cup</button><button data-match-cup="copa">Copa del Rey</button><button data-match-cup="coppa">Coppa Italia</button><button data-match-cup="dfb">DFB-Pokal</button><button data-match-cup="coupe">Coupe de France</button>
 </div>
 <div id="matchPanel"></div>
 <p class="matchnote" id="matchNote"></p>
@@ -431,8 +446,8 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
 <p>All football, one home — Europe's top five leagues, the Champions League, transfers and the international game, covered like fans actually talk about it. Sister site of <a href="https://animebusters.dpdns.org">AnimeBusters</a>.</p></div>
-<div><h4>Competitions</h4><a href="#league-matches-pl" data-league-link="pl">Premier League</a><a href="#league-matches-laliga" data-league-link="laliga">La Liga</a><a href="#league-matches-bundesliga" data-league-link="bundesliga">Bundesliga</a><a href="#league-matches-seriea" data-league-link="seriea">Serie A</a><a href="#league-matches-ligue1" data-league-link="ligue1">Ligue 1</a><a href="#europe">Champions League</a><a href="#international">World Cup</a></div>
-<div><h4>Coverage</h4><a href="#latest">Latest news</a><a href="#transfers">Transfer centre</a><a href="#fixtures">League matches &amp; fixtures</a><a href="#latest">Analysis</a></div>
+<div><h4>Competitions</h4><a href="#league-matches-pl" data-league-link="pl">Premier League</a><a href="#league-matches-laliga" data-league-link="laliga">La Liga</a><a href="#league-matches-bundesliga" data-league-link="bundesliga">Bundesliga</a><a href="#league-matches-seriea" data-league-link="seriea">Serie A</a><a href="#league-matches-ligue1" data-league-link="ligue1">Ligue 1</a><a href="#cup-matches-ucl" data-cup-link="ucl">Champions League</a><a href="#cup-matches-europa" data-cup-link="europa">Europa League</a><a href="#cup-matches-facup" data-cup-link="facup">FA Cup</a><a href="#cup-matches-copa" data-cup-link="copa">Copa del Rey</a><a href="#international">World Cup</a></div>
+<div><h4>Coverage</h4><a href="#latest">Latest news</a><a href="#transfers">Transfer centre</a><a href="#league-matches">Matches &amp; fixtures</a><a href="#latest">Analysis</a></div>
 <div><h4>Site</h4><a href="#newsletter">Newsletter</a><a href="about/">About us</a><a href="contact/">Contact</a><a href="privacy/">Privacy policy</a></div>
 </div><div class="copy"><span>© 2026 FootyBusters. Transfer reports are labelled; done deals only when official.</span><span>Made for fans, everywhere. ⚽</span></div>
 </div></footer>
@@ -459,6 +474,17 @@ seriea:[["Sat 2 Jan","11:30 GMT","Cagliari","Genoa"],["Sat 2 Jan","14:00 GMT","F
 ligue1:[["Sat 2 Jan","16:00 GMT","Brest","Marseille"],["Sat 2 Jan","20:00 GMT","Troyes","Rennes"],["Sat 2 Jan","20:00 GMT","Toulouse","Angers"],["Sat 2 Jan","20:00 GMT","Monaco","Nice"],["Sat 2 Jan","20:00 GMT","Lorient","Auxerre"],["Sun 3 Jan","14:00 GMT","Le Mans","Lyon"],["Sun 3 Jan","16:15 GMT","Paris FC","Le Havre"],["Sun 3 Jan","16:15 GMT","Lille","Strasbourg"],["Sun 3 Jan","19:45 GMT","Lens","Paris Saint-Germain"]]
 };
 const LEAGUE_KEYS={pl:'Premier League',laliga:'La Liga',bundesliga:'Bundesliga',seriea:'Serie A',ligue1:'Ligue 1'};
+
+const CUP_FIXTURES={
+ucl:{name:'Champions League',round:'League phase · Matchday 7',note:'Selected Matchday 7 ties (full round: 18 matches, 19–20 Jan).',fixtures:[["Tue 19 Jan","17:45 GMT","Bodo/Glimt","Atletico Madrid"],["Tue 19 Jan","17:45 GMT","Galatasaray","Feyenoord"],["Tue 19 Jan","20:00 GMT","Inter","Liverpool"],["Tue 19 Jan","20:00 GMT","Aston Villa","Borussia Dortmund"],["Tue 19 Jan","20:00 GMT","Real Madrid","LASK"],["Wed 20 Jan","17:45 GMT","Fenerbahce","Villarreal"],["Wed 20 Jan","20:00 GMT","Manchester United","Bayern Munich"],["Wed 20 Jan","20:00 GMT","Sporting CP","Barcelona"],["Wed 20 Jan","20:00 GMT","Real Betis","Arsenal"],["Wed 20 Jan","20:00 GMT","Como","Paris Saint-Germain"]]},
+europa:{name:'Europa League',round:'League phase · Matchday 7',note:'Selected Matchday 7 ties (full round: 18 matches, Thu 21 Jan).',fixtures:[["Thu 21 Jan","17:45 GMT","Ferencvaros","Juventus"],["Thu 21 Jan","17:45 GMT","Besiktas","Union Saint-Gilloise"],["Thu 21 Jan","17:45 GMT","Jagiellonia Bialystok","Lyon"],["Thu 21 Jan","17:45 GMT","Real Sociedad","Viktoria Plzen"],["Thu 21 Jan","17:45 GMT","NEC Nijmegen","Benfica"],["Thu 21 Jan","20:00 GMT","Celtic","Marseille"],["Thu 21 Jan","20:00 GMT","Crystal Palace","Sparta Praha"],["Thu 21 Jan","20:00 GMT","Bayer Leverkusen","RB Salzburg"],["Thu 21 Jan","20:00 GMT","Anderlecht","Sunderland"],["Thu 21 Jan","20:00 GMT","Levski Sofia","AC Milan"]]},
+conference:{name:'Conference League',round:'Knockout phase play-offs',note:'',fixtures:[],empty:'<b>Draw still to come.</b><p>The league phase finished on 17 December. The knockout phase play-off draw is on <b>15 January 2027</b>, with first legs on <b>18 February</b> and second legs on <b>25 February 2027</b>. Fixtures will appear here after the draw — seeded: Nordsjaelland, Copenhagen, Crvena Zvezda, Gent, Panathinaikos, Braga, Universitatea Craiova, Brann. Unseeded: Ajax, Aarhus, Midtjylland, Jablonec, Egnatia, CSKA Sofia, Getafe, Hearts.</p>'},
+facup:{name:'FA Cup',round:'Third round',note:'Selected third-round ties (full round: 32 ties, 8–11 Jan).',fixtures:[["Fri 8 Jan","19:30 GMT","Wolverhampton Wanderers","Everton"],["Fri 8 Jan","19:45 GMT","Bradford City","Arsenal"],["Sat 9 Jan","12:15 GMT","Sunderland","Middlesbrough"],["Sat 9 Jan","17:15 GMT","Nottingham Forest","Liverpool"],["Sat 9 Jan","17:45 GMT","Leeds United","Crystal Palace"],["Sat 9 Jan","20:00 GMT","Exeter City","Manchester City"],["Sun 10 Jan","13:30 GMT","Mansfield Town","Tottenham Hotspur"],["Sun 10 Jan","14:30 GMT","Brentford","Hull City"],["Sun 10 Jan","16:30 GMT","Chelsea","Manchester United"],["Mon 11 Jan","19:30 GMT","Blackburn Rovers","Newcastle United"]]},
+copa:{name:'Copa del Rey',round:'Round of 16',note:'All eight ties. Exact day (5, 6 or 7 Jan) and kick-off times had not been announced when checked.',fixtures:[["5–7 Jan","Time TBC","Sporting Gijon","Barcelona"],["5–7 Jan","Time TBC","CE Europa","Real Madrid"],["5–7 Jan","Time TBC","Rayo Majadahonda","Atletico Madrid"],["5–7 Jan","Time TBC","Antequera","Real Sociedad"],["5–7 Jan","Time TBC","Tenerife","Sevilla"],["5–7 Jan","Time TBC","Castellon","Real Betis"],["5–7 Jan","Time TBC","Valencia","Deportivo Alaves"],["5–7 Jan","Time TBC","Athletic Club","Deportivo La Coruna"]]},
+coppa:{name:'Coppa Italia',round:'Round of 16 · remaining ties',note:'The other five round-of-16 ties were played in December (Inter, Cremonese, Juventus, Bologna and Fiorentina through). Quarter-finals follow once these are done.',fixtures:[["Tue 12 Jan","20:00 GMT","AS Roma","Hellas Verona"],["Wed 13 Jan","20:00 GMT","AC Milan","Monza"],["Tue 26 Jan","20:00 GMT","Atalanta","Udinese"]]},
+dfb:{name:'DFB-Pokal',round:'Quarter-finals',note:'All four quarter-finals.',fixtures:[["Tue 2 Feb","19:45 GMT","Eintracht Frankfurt","SC Freiburg"],["Wed 3 Feb","19:45 GMT","FC Augsburg","Bayern Munich"],["Tue 9 Feb","19:45 GMT","Holstein Kiel","VfB Stuttgart"],["Wed 10 Feb","19:45 GMT","SV Darmstadt 98","RB Leipzig"]]},
+coupe:{name:'Coupe de France',round:'Round of 32',note:'Selected round-of-32 ties (full round: 16 ties, 8–10 Jan). One tie (Clermont/Red Star v Le Mans) was still awaiting an appeal outcome when checked.',fixtures:[["Fri 8 Jan","20:00 GMT","Marseille Endoume","Lyon"],["Sat 9 Jan","14:00 GMT","Strasbourg","Le Havre"],["Sat 9 Jan","17:00 GMT","Brest","Rennes"],["Sat 9 Jan","17:00 GMT","Lens","Auxerre"],["Sat 9 Jan","17:00 GMT","Lille","Troyes"],["Sat 9 Jan","20:00 GMT","US Concarneau","Paris Saint-Germain"],["Sun 10 Jan","14:00 GMT","CO Les Ulis","Lorient"],["Sun 10 Jan","14:00 GMT","Chambly","Monaco"],["Sun 10 Jan","14:00 GMT","Aviron Bayonnais","Nice"],["Sun 10 Jan","20:10 GMT","ES Thaon","Marseille"]]}
+};
 const DEALS=[["Hincapie signs until 2032", "Arsenal", "Official", "Done deal \u2014 contract", 5, "Confirmed by Arsenal on 23 Dec; third new deal at the club this month."], ["Balogun January exit", "Monaco \u2192 Man United / Milan / Juventus", "Reported", "L'Equipe via ESPN", 3, "Monaco reportedly open to a January move. No bid or fee reported."], ["Lamine Camara monitored", "Monaco \u2192 Liverpool", "Reported", "Fabrizio Romano via ESPN", 4, "Liverpool watching the 22-year-old midfielder; Monaco may only sell one of Camara/Balogun."], ["Manzambi scouted", "Aston Villa \u2192 PSG / Bayern / Barcelona", "Reported", "TEAMtalk via ESPN", 2, "Scouts reportedly at Chelsea v Villa. Contract to 2031; Villa in no rush."]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -479,7 +505,7 @@ $('#liveStrip').innerHTML='<span class="livetag">LEAGUE MATCHES</span>'+STRIP_MA
 let filter='all',shown=6;
 function renderGrid(){const list=sorted.filter(p=>filter==='all'||p.category===filter);
  const leagueKey=Object.keys(LEAGUE_KEYS).find(k=>LEAGUE_KEYS[k]===filter);
- $('#articleGrid').innerHTML=list.slice(0,shown).map(p=>card(p)).join('')||(leagueKey?`<div class="emptybox"><b>No ${filter} stories yet.</b><p>The ${filter} table, top scorers and next fixtures are ready in League Matches and Top five leagues. <a href="#league-matches-${leagueKey}" data-league-link="${leagueKey}">Open ${filter} \u2192</a></p></div>`:'<p style="color:var(--mut)">No stories in this section yet.</p>');
+ $('#articleGrid').innerHTML=list.slice(0,shown).map(p=>card(p)).join('')||(leagueKey?`<div class="emptybox"><b>No ${filter} stories yet.</b><p>The ${filter} table, top scorers and next fixtures are ready in Matches and Top five leagues. <a href="#league-matches-${leagueKey}" data-league-link="${leagueKey}">Open ${filter} \u2192</a></p></div>`:filter==='Europa League'?`<div class="emptybox"><b>No Europa League stories yet.</b><p>The next Europa League fixtures are ready in Cup matches. <a href="#cup-matches-europa" data-cup-link="europa">Open Europa League fixtures \u2192</a></p></div>`:'<p style="color:var(--mut)">No stories in this section yet.</p>');
  $('#seeMore').style.display=list.length>shown?'':'none';observeReveals();}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;const key=Object.keys(LEAGUE_KEYS).find(k=>LEAGUE_KEYS[k]===b.dataset.filter);
  if(key){selectLeague(key,{scroll:false,hash:false});return;}
@@ -488,7 +514,7 @@ $('#seeMore').addEventListener('click',()=>{shown+=6;renderGrid();});
 // most read (editorial ranking until real view counts are wired)
 $('#trending').innerHTML=sorted.slice(0,5).map((p,i)=>`<a class="trend" href="article/${p.id}/"><span class="n">${i+1}</span><span><b>${esc(p.title)}</b><small>${p.category} · ${rel(p.date)}</small></span></a>`).join('');
 // top-five leagues table / scorers widget
-let curLeague='pl',curWidget='table';
+let curLeague='pl',curWidget='table',curGroup='leagues',curCup='ucl';
 function renderWidget(){const L=LEAGUES[curLeague];
  if(curWidget==='table'){$('#widget').innerHTML=L.table.map(r=>`<div class="row"><span class="pos${r[0]<=4?' ucl':''}">${r[0]}</span><span class="crest">${r[1].slice(0,2).toUpperCase()}</span><span class="clubname">${r[1]}<small style="display:block;color:var(--mut)">P${r[2]} \u00b7 GD ${r[3]>0?'+':''}${r[3]}</small></span><b>${r[4]} pts</b></div>`).join('');}
  else if(curWidget==='fixtures'){$('#widget').innerHTML=(LEAGUE_FIXTURES[curLeague]||[]).slice(0,6).map(f=>`<div class="row fixture-row"><span class="fixture-when">${f[0]}<br>${f[1]}</span><span class="fixture-teams">${f[2]} v ${f[3]}</span></div>`).join('');}
@@ -496,12 +522,25 @@ function renderWidget(){const L=LEAGUES[curLeague];
  $('#widgetNote').textContent=curWidget==='fixtures'?L.name+' next scheduled matches, checked 24 Dec 2026. Kick-offs GMT, subject to change.':L.note;}
 renderWidget();renderMatchPanel();
 document.querySelectorAll('[data-widget]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-widget]').forEach(x=>x.classList.toggle('on',x===b));curWidget=b.dataset.widget;renderWidget();}));
-function renderMatchPanel(){const list=LEAGUE_FIXTURES[curLeague]||[];let lastDay='';
- $('#matchPanel').innerHTML=list.map(f=>{const head=f[0]!==lastDay?`<div class="matchday">${f[0]}</div>`:'';lastDay=f[0];
-  return head+`<div class="fixtureline"><span class="when">${f[1]}</span><span class="teams">${f[2]} <span>v</span> ${f[3]}</span></div>`;}).join('');
+function fixtureRows(list){let lastDay='';return list.map(f=>{const head=f[0]!==lastDay?`<div class="matchday">${f[0]}</div>`:'';lastDay=f[0];
+  return head+`<div class="fixtureline"><span class="when">${f[1]}</span><span class="teams">${f[2]} <span>v</span> ${f[3]}</span></div>`;}).join('');}
+function renderMatchPanel(){
+ document.querySelectorAll('[data-match-group]').forEach(x=>x.classList.toggle('on',x.dataset.matchGroup===curGroup));
+ $('#leagueMatchTabs').hidden=curGroup!=='leagues';$('#cupMatchTabs').hidden=curGroup!=='cups';
+ if(curGroup==='cups'){const C=CUP_FIXTURES[curCup];
+  $('#matchPanel').innerHTML=C.fixtures.length?fixtureRows(C.fixtures):`<div class="cupempty">${C.empty||''}</div>`;
+  $('#matchNote').textContent=C.name+' — '+C.round+'. '+(C.note?C.note+' ':'')+'Checked 24 Dec 2026. Kick-off times GMT and subject to change.';
+  document.querySelectorAll('[data-match-cup]').forEach(x=>x.classList.toggle('on',x.dataset.matchCup===curCup));
+  document.querySelectorAll('[data-cup-link]').forEach(x=>x.classList.toggle('on',x.dataset.cupLink===curCup));
+  return;}
+ const list=LEAGUE_FIXTURES[curLeague]||[];
+ $('#matchPanel').innerHTML=fixtureRows(list);
  $('#matchNote').textContent=LEAGUE_KEYS[curLeague]+' — full next round shown ('+list.length+' matches), checked 24 Dec 2026. Kick-off times GMT and subject to change.';
  document.querySelectorAll('[data-match-league]').forEach(x=>x.classList.toggle('on',x.dataset.matchLeague===curLeague));}
-function selectLeague(key,opts){opts=opts||{};if(!LEAGUES[key])return;curLeague=key;if(opts.widget)curWidget=opts.widget;else if(opts.table!==false)curWidget='table';
+function selectCup(key,opts){opts=opts||{};if(!CUP_FIXTURES[key])return;curGroup='cups';curCup=key;renderMatchPanel();
+ if(opts.scroll!==false){const panel=document.getElementById('league-matches');if(panel)panel.scrollIntoView({behavior:opts.smooth===false?'auto':'smooth',block:'start'});}
+ if(opts.hash!==false)history.replaceState(null,'','#cup-matches-'+key);}
+function selectLeague(key,opts){opts=opts||{};if(!LEAGUES[key])return;curGroup='leagues';curLeague=key;if(opts.widget)curWidget=opts.widget;else if(opts.table!==false)curWidget='table';
  document.querySelectorAll('[data-league]').forEach(x=>x.classList.toggle('on',x.dataset.league===key));
  document.querySelectorAll('[data-widget]').forEach(x=>x.classList.toggle('on',x.dataset.widget===curWidget));
  document.querySelectorAll('[data-league-link]').forEach(x=>x.classList.toggle('on',x.dataset.leagueLink===key));
@@ -512,8 +551,11 @@ function selectLeague(key,opts){opts=opts||{};if(!LEAGUES[key])return;curLeague=
  if(opts.hash!==false)history.replaceState(null,'','#league-matches-'+key);}
 document.querySelectorAll('[data-league]').forEach(b=>b.addEventListener('click',()=>selectLeague(b.dataset.league,{scroll:false,table:false})));
 document.querySelectorAll('[data-match-league]').forEach(b=>b.addEventListener('click',()=>selectLeague(b.dataset.matchLeague,{scroll:false})));
-document.addEventListener('click',e=>{const a=e.target.closest('[data-league-link]');if(!a)return;e.preventDefault();selectLeague(a.dataset.leagueLink);});
-(function(){const m=location.hash.match(/^#(?:league-matches|leagues)-(pl|laliga|bundesliga|seriea|ligue1)$/);if(m)setTimeout(()=>selectLeague(m[1],{smooth:false}),60);
+document.querySelectorAll('[data-match-cup]').forEach(b=>b.addEventListener('click',()=>selectCup(b.dataset.matchCup,{scroll:false})));
+document.querySelectorAll('[data-match-group]').forEach(b=>b.addEventListener('click',()=>{curGroup=b.dataset.matchGroup;renderMatchPanel();history.replaceState(null,'',curGroup==='cups'?'#cup-matches-'+curCup:'#league-matches-'+curLeague);}));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cup-link]');if(c){e.preventDefault();selectCup(c.dataset.cupLink);return;}const a=e.target.closest('[data-league-link]');if(!a)return;e.preventDefault();selectLeague(a.dataset.leagueLink);});
+(function(){const cm=location.hash.match(/^#cup-matches-(ucl|europa|conference|facup|copa|coppa|dfb|coupe)$/);if(cm){setTimeout(()=>selectCup(cm[1],{smooth:false}),60);return;}
+ const m=location.hash.match(/^#(?:league-matches|leagues)-(pl|laliga|bundesliga|seriea|ligue1)$/);if(m)setTimeout(()=>selectLeague(m[1],{smooth:false}),60);
  else if(location.hash==='#leagues'||location.hash==='#league-matches')setTimeout(()=>{const panel=document.getElementById('league-matches');if(panel)panel.scrollIntoView({block:'start'});},60);})();
 // transfer centre
 $('#deals').innerHTML=DEALS.map(d=>`<article class="deal reveal"><span class="chip">${d[2]}</span><h3>${esc(d[0])}</h3><p><b>${esc(d[1])}</b></p><p>${esc(d[5])}</p><div class="meta"><span>${esc(d[3])}</span></div><div class="meter" title="Reliability ${d[4]}/5"><i style="width:${d[4]*20}%"></i></div><small style="color:var(--mut)">Reliability ${d[4]}/5 — ${d[2]==='Official'?'confirmed':'reported, not a done deal'}</small></article>`).join('');
