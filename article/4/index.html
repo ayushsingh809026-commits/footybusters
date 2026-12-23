@@ -9,6 +9,11 @@
 <meta property="og:description" content="L'Equipe reports Monaco are willing to let Folarin Balogun leave in January, with Manchester United, AC Milan and Juventus interested. Nothing is agreed — here is what is actually known.">
 <meta property="og:image" content="https://footybusters.dpdns.org/images/monaco-stade.jpg">
 <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reported: Monaco Open to Balogun January Move as Man United Circle">
+<meta name="twitter:description" content="L'Equipe reports Monaco are willing to let Folarin Balogun leave in January, with Manchester United, AC Milan and Juventus interested. Nothing is agreed — here is what is actually known.">
+<meta name="twitter:image" content="https://footybusters.dpdns.org/images/monaco-stade.jpg">
+<script>try{var t=localStorage.getItem('fb_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
@@ -370,6 +375,7 @@ html[data-theme=light] .matchday{color:#5d8a00}
 .matchnote{color:var(--mut);font-size:12.5px;margin:16px 0 0;line-height:1.55}
 section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 @media(max-width:640px){.matchpanel{padding:16px;border-radius:20px}.matchtabs{margin:0 -16px 4px;padding:0 16px 10px}.fixtureline{gap:10px;padding:12px 0}.fixtureline .when{width:86px;font-size:12px;white-space:normal}.fixtureline .teams{font-size:15px}}
+.matchtabs[hidden]{display:none}
 .grouptoggle{display:flex;gap:6px;background:var(--bg2,var(--card));border:1px solid var(--line);border-radius:99px;padding:5px;width:max-content;max-width:100%;margin-bottom:16px}
 .grouptoggle button{border:0;background:transparent;color:var(--mut);font-weight:900;font-size:13.5px;padding:10px 18px;border-radius:99px;cursor:pointer;min-height:42px;white-space:nowrap}
 .grouptoggle button.on{background:var(--lime);color:var(--limeink)}
@@ -377,19 +383,55 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 .cupempty b{color:var(--ink);font-size:17px}
 .cupempty p{margin:8px 0 0}
 @media(max-width:640px){.grouptoggle{width:100%}.grouptoggle button{flex:1;padding:10px 8px}}
+
+/* ===== video fixes 24 Dec 2026: clickable featured cards, ticker, fixture strip ===== */
+.lead:after,.minicard:after,.feature:after{pointer-events:none}
+.lead .cardlink,.minicard .cardlink,.feature .cardlink{position:absolute;inset:0;display:block;cursor:pointer}
+.lead .cardlink:focus-visible,.minicard .cardlink:focus-visible,.feature .cardlink:focus-visible,.deal .cardlink:focus-visible,.op .cardlink:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:inherit}
+.minicard .minibody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px;color:#fff}
+.feature .featurebody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:28px;color:#fff}
+.deal .cardlink,.op .cardlink{display:block;height:100%}
+.ticker .track{overflow:hidden;flex:1;min-width:0}
+.ticker-inner{display:flex;width:max-content;animation:tick 62s linear infinite}
+.ticker .ticker-copy{display:block;flex:none;white-space:nowrap;padding-right:56px;animation:none}
+.ticker:hover .ticker-inner{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.livetag{position:sticky;left:0;background:var(--bg2);z-index:2}
+.match{flex:0 0 238px}
+.match .comp{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+.match .vs{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;font-size:14px}
+@media(max-width:640px){.match{flex:0 0 74%}.minicard .minibody{padding:16px}.feature .featurebody{padding:20px}}
+
+/* ===== full audit fixes 24 Dec 2026 ===== */
+#newsletter{scroll-margin-top:158px}
+@media(max-width:1020px){#newsletter{scroll-margin-top:132px}}
+.ticker-copy a{color:inherit}.ticker-copy a:hover{color:var(--ink);text-decoration:underline}
+a.match{display:block;color:inherit}a.match:hover .vs{color:var(--lime)}html[data-theme=light] a.match:hover .vs{color:#5d8a00}
+.news:after{pointer-events:none}
+.sheet{position:relative}
+.minitabs button{min-width:0;padding:0 6px}
+.card .cardlink,.op .cardlink,.deal .cardlink{height:100%}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.related{margin-top:36px}.related h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;font-size:32px;margin:0 0 14px}
+@media(max-width:380px){
+ .actions{gap:4px}.iconbtn{width:34px;height:34px}.subscribe{padding:0 9px;font-size:11px}
+ .sechead h2{font-size:29px}.matchpanel{padding:14px}.matchtabs{margin:0 -14px 4px;padding:0 14px 10px}
+ .grouptoggle button{font-size:12.5px;padding:9px 4px}.fixtureline{gap:8px}.fixtureline .when{width:72px}
+ .minitabs button{font-size:11.5px}.leadbody{padding:18px 16px}.sheet{padding:18px 14px}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
 <nav class="links"><a href="../../#latest">Latest</a><a href="../../#league-matches">Matches</a><a href="../../#europe">Champions League</a><a href="../../#transfers">Transfers</a><a href="../../#international">International</a></nav>
 <div class="actions"><span id="liveViewersPill"><span id="liveViewers">– watching now</span></span>
-<button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode">☀</button></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode" aria-pressed="false">☀</button></div>
 </div><div class="leaguestrip"><div class="wrap leaguestripin" aria-label="Leagues and competitions"><span class="strip-label">Leagues</span><a href="../../#league-matches-pl">Premier League</a><a href="../../#league-matches-laliga">La Liga</a><a href="../../#league-matches-bundesliga">Bundesliga</a><a href="../../#league-matches-seriea">Serie A</a><a href="../../#league-matches-ligue1">Ligue 1</a><span class="strip-label">Cups</span><a href="../../#cup-matches-ucl">Champions League</a><a href="../../#cup-matches-europa">Europa League</a><a href="../../#cup-matches-facup">FA Cup</a><a href="../../#cup-matches-copa">Copa del Rey</a><a class="strip-extra" href="../../#transfers">Transfers</a><a class="strip-extra" href="../../#international">International</a></div></div></header>
 <main class="articlewrap">
 <span class="chip">Transfers</span>
 <h1>Reported: Monaco Open to Balogun January Move as Man United Circle</h1>
 <p class="standfirst">L'Equipe reports Monaco are willing to let Folarin Balogun leave in January, with Manchester United, AC Milan and Juventus interested. Nothing is agreed — here is what is actually known.</p>
 <div class="meta"><span>By <b>FootyBusters Team</b></span><span>23 December 2026</span><span>2 min read</span></div>
-<div class="heroimg"><img src="../../images/monaco-stade.jpg" alt="Stade Louis II, home of AS Monaco"></div>
+<div class="heroimg"><img fetchpriority="high" src="../../images/monaco-stade.jpg" alt="Stade Louis II, home of AS Monaco"></div>
 <div class="body"><p><strong>Reported, not confirmed:</strong> AS Monaco have opened the way for striker Folarin Balogun to leave in the January window, according to L'Equipe via ESPN's transfer round-up. Manchester United are named among the interested clubs, alongside AC Milan and Juventus. No bid, fee or agreement has been reported by any of the clubs involved.</p>
 <p>The United link has an obvious logic. Head coach Mauricio Pochettino worked with Balogun while in charge of the United States national team, and United are widely reported to be hunting for a striker in January — Crystal Palace's Jean-Philippe Mateta is also on their shortlist, per The Times. A shortlist, though, is not a signing.</p>
 <figure class="inline-figure"><img src="../../images/transfer-mid.jpg" alt="A midfielder striking the ball during a match"><figcaption>January is where shortlists meet reality. Balogun is one name among several for United. (File photo)</figcaption></figure>
@@ -401,7 +443,8 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 <p style="margin-top:28px">
 <a class="sharebtn" href="https://wa.me/?text=Reported%3A%20Monaco%20Open%20to%20Balogun%20January%20Move%20as%20Man%20United%20Circle%20%E2%80%94%20https%3A%2F%2Ffootybusters.dpdns.org%2Farticle%2F4%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
 <button class="sharebtn" id="copyBtn">Copy link</button></p>
-<p style="color:var(--mut);font-size:13px">Main source: <a href="https://www-espn-com.derrick-wpt.work/soccer/story/_/id/50865436/transfer-rumors-news-manchester-united-balogun" rel="noopener" style="text-decoration:underline">ESPN transfer round-up, 23 Dec 2026</a></p>
+<p style="color:var(--mut);font-size:13px">Main source: <a href="https://www-espn-com.derrick-wpt.work/soccer/story/_/id/50865436/transfer-rumors-news-manchester-united-balogun" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">ESPN transfer round-up, 23 Dec 2026</a></p>
+<section class="related" aria-label="Related stories"><h2>Related stories</h2><div class="list"><a class="row" href="../../article/7/"><img src="../../images/nassr-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">International</span><b style="display:block;margin-top:5px">Ronaldo's 992nd Goal Wins the Saudi Super Cup as Al-Nassr Beat Al Ahli 3-1</b><small style="color:var(--mut)">24 December 2026 · 4 min read</small></span></a><a class="row" href="../../article/6/"><img src="../../images/boxing-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Boxing Day Is Back: Seven Premier League Games, Newcastle v Man City to Finish</b><small style="color:var(--mut)">24 December 2026 · 2 min read</small></span></a><a class="row" href="../../article/5/"><img src="../../images/arsenal-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Arsenal Six Clear at Christmas as Hincapie Signs Until 2032</b><small style="color:var(--mut)">23 December 2026 · 2 min read</small></span></a></div></section>
 <section class="fb-comments" id="fbComments" aria-label="Comments">
 <h2>Comments</h2>
 <div class="fb-like-row">
@@ -413,17 +456,19 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 </section>
 <p style="margin-top:30px"><a href="../../#latest" style="font-weight:800">← More football stories</a></p>
 </main>
-<script>document.getElementById('copyBtn').addEventListener('click',function(){navigator.clipboard.writeText('https://footybusters.dpdns.org/article/4/').then(function(){document.getElementById('copyBtn').textContent='Link copied ✓';});});</script>
+<script>document.getElementById('copyBtn').addEventListener('click',function(){var btn=this;function done(ok){btn.textContent=ok?'Link copied ✓':'Copy failed — long-press the address bar';setTimeout(function(){btn.textContent='Copy link';},2600);}
+function fallback(){try{var ta=document.createElement('textarea');ta.value='https://footybusters.dpdns.org/article/4/';ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();done(ok);}catch(e){done(false);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('https://footybusters.dpdns.org/article/4/').then(function(){done(true);}).catch(fallback);}else{fallback();}});</script>
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
 <p>All football, one home — Europe's top five leagues, the Champions League, transfers and the international game. Sister site of <a href="https://animebusters.dpdns.org">AnimeBusters</a>.</p></div>
 <div><h4>Competitions</h4><a href="../../#league-matches-pl">Premier League</a><a href="../../#league-matches-laliga">La Liga</a><a href="../../#league-matches-bundesliga">Bundesliga</a><a href="../../#league-matches-seriea">Serie A</a><a href="../../#league-matches-ligue1">Ligue 1</a><a href="../../#cup-matches-ucl">Champions League</a><a href="../../#cup-matches-europa">Europa League</a><a href="../../#cup-matches-facup">FA Cup</a><a href="../../#cup-matches-copa">Copa del Rey</a><a href="../../#international">World Cup</a></div>
-<div><h4>Coverage</h4><a href="../../#latest">Latest news</a><a href="../../#transfers">Transfer centre</a><a href="../../#league-matches">Matches &amp; fixtures</a></div>
-<div><h4>Site</h4><a href="../../about/">About us</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy policy</a></div>
+<div><h4>Coverage</h4><a href="../../#latest">Latest news</a><a href="../../#transfers">Transfer centre</a><a href="../../#league-matches">Matches &amp; fixtures</a><a href="../../#opinionSection">Opinion &amp; debate</a></div>
+<div><h4>Site</h4><a href="../../#newsletter">Newsletter</a><a href="../../about/">About us</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy policy</a><a href="https://instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram</a></div>
 </div><div class="copy"><span>© 2026 FootyBusters. Transfer reports are labelled; done deals only when official.</span><span>Made for fans, everywhere. ⚽</span></div>
 </div></footer>
-<script>(function(){var t=localStorage.getItem('fb_theme');if(t)document.documentElement.dataset.theme=t;
-var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('fb_theme',n);});})();</script>
+<script>(function(){var b=document.getElementById('themeBtn');function sync(){if(!b)return;var dark=document.documentElement.dataset.theme!=='light';b.textContent=dark?'☀':'☾';b.setAttribute('aria-pressed',dark?'false':'true');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}sync();
+if(b)b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('fb_theme',n);}catch(e){}sync();});})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>(function(){try{
  var q=new URLSearchParams(location.search);
@@ -432,7 +477,7 @@ var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',functi
  var pill=document.getElementById('liveViewersPill');
  var owner=localStorage.getItem('fp_owner')==='1';
  if(pill&&owner)pill.style.display='inline-flex';
- var sb=window.supabase.createClient('https://yvcmaswrstjsxhveevir.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y21hc3dyc3Rqc3hodmVldmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MzgzMzAsImV4cCI6MjExMTAxNDMzMH0.5PvGDgEMdlED1vPHnSRxx6-rLwUjDGSc64ECG9amvoU');
+ var sb=window.supabase.createClient('https://yvcmaswrstjsxhveevir.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y21hc3dyc3Rqc3hodmVldmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MzgzMzAsImV4cCI6MjExMTAxNDMzMH0.5PvGDgEMdlED1vPHnSRxx6-rLwUjDGSc64ECG9amvoU',{auth:{persistSession:false,autoRefreshToken:false}});
  var ch=sb.channel('footybusters-presence',{config:{presence:{key:Math.random().toString(36).slice(2)}}});
  function render(){var n=Object.keys(ch.presenceState()).length;var el=document.getElementById('liveViewers');if(el)el.textContent=(n>0?n:1)+' watching now';}
  ch.on('presence',{event:'sync'},render).on('presence',{event:'join'},render).on('presence',{event:'leave'},render)
@@ -443,7 +488,8 @@ var POST_ID=4,OWNER_UID='e26992b5-80dd-4d35-bf1e-02cb37f38ee6';
 var bodyEl=document.getElementById('fbCommentsBody');
 var likeBtn=document.getElementById('fbLikeBtn'),likeLabel=document.getElementById('fbLikeLabel');
 var likeCountEl=document.getElementById('fbLikeCount'),commentCountEl=document.getElementById('fbCommentCount');
-if(!bodyEl||!window.supabase)return;
+if(!bodyEl)return;
+if(!window.supabase){bodyEl.textContent='';var un=document.createElement('p');un.className='fb-unavailable';un.textContent='Comments could not load right now. Check your connection and refresh the page.';bodyEl.appendChild(un);return;}
 var sb=window.supabase.createClient('https://yvcmaswrstjsxhveevir.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y21hc3dyc3Rqc3hodmVldmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MzgzMzAsImV4cCI6MjExMTAxNDMzMH0.5PvGDgEMdlED1vPHnSRxx6-rLwUjDGSc64ECG9amvoU');
 var user=null,comments=[],likeTotal=0,likedByMe=false,ready=false,busy=false;
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
@@ -460,9 +506,9 @@ function setCounts(){likeCountEl.textContent=ready?(likeTotal+(likeTotal===1?' l
  likeBtn.setAttribute('aria-pressed',likedByMe?'true':'false');
  likeLabel.textContent=likedByMe?'Liked':'Like';likeBtn.disabled=!ready||busy;}
 function showUnavailable(){ready=false;setCounts();bodyEl.textContent='';
- var box=el('div','fb-unavailable');var b=el('b',null,'Comments are opening soon.');
+ var box=el('div','fb-unavailable');var b=el('b',null,'Comments could not load right now.');
  box.appendChild(b);box.appendChild(document.createElement('br'));
- box.appendChild(document.createTextNode('Reader accounts, likes and comments are being set up for FootyBusters. Until then, share the story and argue about it with your friends.'));
+ box.appendChild(document.createTextNode('Check your connection and refresh the page to read and post comments.'));
  bodyEl.appendChild(box);}
 function field(labelText,id,type,attrs){var wrap=el('div','fb-field');
  var lab=el('label',null,labelText);lab.htmlFor=id;wrap.appendChild(lab);
