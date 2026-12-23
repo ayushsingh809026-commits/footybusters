@@ -443,6 +443,18 @@ a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:v
  .split-side.multi .sidebody{padding:16px}
  .split-side.multi .sidebody h3{font-size:22px}
 }
+
+/* ===== live scores via ESPN 24 Dec 2026 ===== */
+.livescore{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);white-space:nowrap}
+.livescore[hidden]{display:none}
+.livescore.is-live{border-color:color-mix(in srgb,var(--red) 55%,var(--line));color:var(--red)}
+html[data-theme=light] .livescore.is-live{color:#d61f2c}
+.livescore.is-ft{color:var(--mut)}
+.livedot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red);animation:fbpulse 1.2s ease-in-out infinite}
+@keyframes fbpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@media(prefers-reduced-motion:reduce){.livedot{animation:none}}
+#widget .livescore{font-size:12px;padding:4px 8px}
+@media(max-width:640px){.livescore{font-size:12px;padding:4px 8px}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -504,9 +516,26 @@ if(b)b.addEventListener('click',function(){var n=document.documentElement.datase
  if(pill&&owner)pill.style.display='inline-flex';
  var sb=window.supabase.createClient('https://yvcmaswrstjsxhveevir.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y21hc3dyc3Rqc3hodmVldmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MzgzMzAsImV4cCI6MjExMTAxNDMzMH0.5PvGDgEMdlED1vPHnSRxx6-rLwUjDGSc64ECG9amvoU',{auth:{persistSession:false,autoRefreshToken:false}});
  var ch=sb.channel('footybusters-presence',{config:{presence:{key:Math.random().toString(36).slice(2)}}});
- function render(){var n=Object.keys(ch.presenceState()).length;var el=document.getElementById('liveViewers');if(el)el.textContent=(n>0?n:1)+' watching now';}
+ function render(){var st=ch.presenceState(),n=0;Object.keys(st).forEach(function(k){var metas=st[k]||[];if(metas.some(function(m){return m.role!=='admin-observer';}))n++;});var el=document.getElementById('liveViewers');if(el)el.textContent=(n>0?n:1)+' watching now';}
  ch.on('presence',{event:'sync'},render).on('presence',{event:'join'},render).on('presence',{event:'leave'},render)
- .subscribe(function(st){if(st==='SUBSCRIBED'){ch.track({online_at:new Date().toISOString()});render();}});
+ .subscribe(function(st){if(st==='SUBSCRIBED'){ch.track({online_at:new Date().toISOString(),role:owner?'owner':'visitor',path:location.pathname});render();}});
+ /* Pageview beacon -> fb_pageviews (admin viewer counting). Once per session
+    per path; owner (?me=1), bots, admin page and ?livedemo excluded.
+    Fire-and-forget: silently does nothing until FB-ADMIN-SQL.md is run. */
+ try{
+  var path=location.pathname;
+  if(!owner&&path.indexOf('fb-cms')<0&&!q.has('livedemo')&&!/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|headless|lighthouse|pingdom|uptime/i.test(navigator.userAgent)){
+   var seenKey='fb_pv_'+path;
+   if(!sessionStorage.getItem(seenKey)){
+    sessionStorage.setItem(seenKey,'1');
+    var vid=localStorage.getItem('fb_vid');
+    if(!vid){vid='v'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('fb_vid',vid);}
+    var pm=path.match(/\/article\/(\d+)\//),ref=null;
+    try{if(document.referrer)ref=new URL(document.referrer).hostname;}catch(e2){}
+    sb.from('fb_pageviews').insert({path:path.slice(0,200),post_id:pm?parseInt(pm[1],10):null,visitor_id:vid.slice(0,64),referrer:ref?ref.slice(0,200):null}).then(function(){},function(){});
+   }
+  }
+ }catch(e3){}
 }catch(e){}})();</script>
 <script>(function(){
 var POST_ID=9,OWNER_UID='e26992b5-80dd-4d35-bf1e-02cb37f38ee6';
