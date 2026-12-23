@@ -415,6 +415,33 @@ a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:v
  .ticker{padding-top:8px;font-size:12px;gap:8px}
  .hero{padding-top:10px}
 }
+
+/* ===== section side panels fill height 24 Dec 2026 ===== */
+.split{align-items:stretch}
+.split-side{display:grid;grid-auto-rows:1fr;gap:14px;min-height:0;min-width:0}
+.sidecard{position:relative;border-radius:24px;overflow:hidden;min-height:0;background:var(--card);cursor:pointer}
+.sidecard img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sidecard:hover img{transform:scale(1.05)}
+.sidecard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 22%,rgba(0,0,0,.9));pointer-events:none}
+.sidecard .cardlink{position:absolute;inset:0;display:block;cursor:pointer}
+.sidecard .cardlink:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:inherit}
+.sidebody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px;color:#fff}
+.sidebody h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:32px;text-transform:uppercase;line-height:.98;margin:11px 0 8px;overflow-wrap:break-word}
+.sidebody .meta{margin:0;color:#c3ccd6}
+.split-side.multi .sidebody{padding:20px}
+.split-side.multi .sidebody h3{font-size:25px;margin:9px 0 6px}
+@media(max-width:1020px){
+ .sidecard{aspect-ratio:16/10;min-height:240px}
+ .split-side.multi .sidecard{aspect-ratio:16/9;min-height:200px}
+}
+@media(max-width:640px){
+ .sidecard{border-radius:20px;aspect-ratio:16/11;min-height:230px}
+ .split-side.multi .sidecard{min-height:190px}
+ .sidebody{padding:18px}
+ .sidebody h3{font-size:27px}
+ .split-side.multi .sidebody{padding:16px}
+ .split-side.multi .sidebody h3{font-size:22px}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -611,8 +638,8 @@ const DEAL_ARTICLE=[5,4,4,2];$('#deals').innerHTML=DEALS.map((d,i)=>`<article cl
 // category splits
 function split(el,cats){const list=sorted.filter(p=>cats.includes(p.category));if(!list.length){el.innerHTML='<p style="color:var(--mut)">Stories landing here soon.</p>';return;}
  const f=list[0],rest=list.slice(1,4);
- el.innerHTML=`<article class="feature reveal"><a class="cardlink" href="article/${f.id}/"><img src="${f.img}" alt="${esc(f.alt)}" loading="lazy"><div class="featurebody"><span class="chip">${f.category}</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p><div class="meta" style="color:#c3ccd6"><span>${rel(f.date)}</span><span>${readTime(f)}</span></div></div></a></article>
- <div class="list">${rest.map(p=>`<a class="row" href="article/${p.id}/"><img src="${p.img}" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">${p.category}</span><b style="display:block;margin-top:5px">${esc(p.title)}</b><small style="color:var(--mut)">${rel(p.date)} · ${readTime(p)}</small></span></a>`).join('')||'<p style="color:var(--mut)">More stories landing here soon.</p>'}</div>`;}
+ el.innerHTML=`<article class="feature reveal"${rest.length?'':' style="grid-column:1/-1"'}><a class="cardlink" href="article/${f.id}/"><img src="${f.img}" alt="${esc(f.alt)}" loading="lazy"><div class="featurebody"><span class="chip">${f.category}</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p><div class="meta" style="color:#c3ccd6"><span>${rel(f.date)}</span><span>${readTime(f)}</span></div></div></a></article>${rest.length?`
+ <div class="split-side${rest.length>1?' multi':''}">${rest.map(p=>`<article class="sidecard reveal"><a class="cardlink" href="article/${p.id}/"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="sidebody"><span class="chip">${p.category}</span><h3>${esc(p.title)}</h3><div class="meta"><span>${rel(p.date)}</span><span>${readTime(p)}</span></div></div></a></article>`).join('')}</div>`:''}`;}
 split($('#europeSplit'),['Champions League','Transfers']);
 split($('#intlSplit'),['International']);
 // opinion = three most recent as debate cards
