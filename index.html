@@ -377,6 +377,24 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 .cupempty b{color:var(--ink);font-size:17px}
 .cupempty p{margin:8px 0 0}
 @media(max-width:640px){.grouptoggle{width:100%}.grouptoggle button{flex:1;padding:10px 8px}}
+
+/* ===== video fixes 24 Dec 2026: clickable featured cards, ticker, fixture strip ===== */
+.lead:after,.minicard:after,.feature:after{pointer-events:none}
+.lead .cardlink,.minicard .cardlink,.feature .cardlink{position:absolute;inset:0;display:block;cursor:pointer}
+.lead .cardlink:focus-visible,.minicard .cardlink:focus-visible,.feature .cardlink:focus-visible,.deal .cardlink:focus-visible,.op .cardlink:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:inherit}
+.minicard .minibody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px;color:#fff}
+.feature .featurebody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:28px;color:#fff}
+.deal .cardlink,.op .cardlink{display:block;height:100%}
+.ticker .track{overflow:hidden;flex:1;min-width:0}
+.ticker-inner{display:flex;width:max-content;animation:tick 62s linear infinite}
+.ticker .ticker-copy{display:block;flex:none;white-space:nowrap;padding-right:56px;animation:none}
+.ticker:hover .ticker-inner{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.livetag{position:sticky;left:0;background:var(--bg2);z-index:2}
+.match{flex:0 0 238px}
+.match .comp{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+.match .vs{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;font-size:14px}
+@media(max-width:640px){.match{flex:0 0 74%}.minicard .minibody{padding:16px}.feature .featurebody{padding:20px}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -388,7 +406,7 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 </div><div class="leaguestrip"><div class="wrap leaguestripin" aria-label="Leagues and competitions"><span class="strip-label">Leagues</span><a href="#league-matches-pl" data-league-link="pl">Premier League</a><a href="#league-matches-laliga" data-league-link="laliga">La Liga</a><a href="#league-matches-bundesliga" data-league-link="bundesliga">Bundesliga</a><a href="#league-matches-seriea" data-league-link="seriea">Serie A</a><a href="#league-matches-ligue1" data-league-link="ligue1">Ligue 1</a><span class="strip-label">Cups</span><a href="#cup-matches-ucl" data-cup-link="ucl">Champions League</a><a href="#cup-matches-europa" data-cup-link="europa">Europa League</a><a href="#cup-matches-facup" data-cup-link="facup">FA Cup</a><a href="#cup-matches-copa" data-cup-link="copa">Copa del Rey</a><a class="strip-extra" href="#transfers">Transfers</a><a class="strip-extra" href="#international">International</a></div></div><div class="progress"><i id="progress"></i></div></header>
 <div class="livebar"><div class="wrap livein" id="liveStrip"></div></div>
 <main class="wrap">
-<div class="ticker"><b>THE WIRE</b><div class="track"><span id="tickerText"></span></div></div>
+<div class="ticker"><b>THE WIRE</b><div class="track"><div class="ticker-inner"><span class="ticker-copy"></span><span class="ticker-copy" aria-hidden="true"></span></div></div></div>
 <div class="hero" id="hero"></div>
 <section id="latest">
 <div class="sechead"><div><h2>Latest <span>stories</span></h2><p>Every league. Every big night. Updated through the day.</p></div><button class="seemore" id="seeMore">See more ↓</button></div>
@@ -495,9 +513,9 @@ function card(p,cls){return `<article class="${cls||'card'} reveal"><a class="ca
 // hero
 const lead=sorted[0],side=sorted.slice(1,4);
 $('#hero').innerHTML=`<article class="lead reveal"><a class="cardlink" href="article/${lead.id}/"><img src="${lead.img}" alt="${esc(lead.alt)}"><div class="leadbody"><span class="chip">● Top story</span> <span class="chip ghost">${lead.category}</span><h1>${esc(lead.title)}</h1><p>${esc(lead.excerpt)}</p><div class="meta"><span>By <b>FootyBusters Team</b></span><span>${rel(lead.date)}</span><span>${readTime(lead)}</span></div></div></a></article>
-<div class="side">${side.map(p=>`<article class="minicard reveal"><a class="cardlink" href="article/${p.id}/" style="display:contents"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div><span class="chip">${p.category}</span><h3>${esc(p.title)}</h3><div class="meta"><span>${rel(p.date)}</span><span>${readTime(p)}</span></div></div></a></article>`).join('')}</div>`;
+<div class="side">${side.map(p=>`<article class="minicard reveal"><a class="cardlink" href="article/${p.id}/"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="minibody"><span class="chip">${p.category}</span><h3>${esc(p.title)}</h3><div class="meta"><span>${rel(p.date)}</span><span>${readTime(p)}</span></div></div></a></article>`).join('')}</div>`;
 // ticker
-$('#tickerText').textContent=sorted.map(p=>p.title).join('  •  ')+'  •  ';
+const wireText=sorted.map(p=>p.title).join('  •  ')+'  •  ';document.querySelectorAll('.ticker-copy').forEach(el=>{el.textContent=wireText;});
 // fixtures strip
 const STRIP_MATCHES=[['Premier League',LEAGUE_FIXTURES.pl[0]],['Premier League',LEAGUE_FIXTURES.pl[6]],['Serie A',LEAGUE_FIXTURES.seriea[0]],['La Liga',LEAGUE_FIXTURES.laliga[0]],['Ligue 1',LEAGUE_FIXTURES.ligue1[0]],['La Liga',LEAGUE_FIXTURES.laliga[3]],['Ligue 1',LEAGUE_FIXTURES.ligue1[8]],['Bundesliga',LEAGUE_FIXTURES.bundesliga[0]],['Bundesliga',LEAGUE_FIXTURES.bundesliga[6]]];
 $('#liveStrip').innerHTML='<span class="livetag">LEAGUE MATCHES</span>'+STRIP_MATCHES.map(([lg,f])=>`<div class="match"><span class="comp">${lg} · ${f[0]} · ${f[1]}</span><span class="vs">${f[2]} v ${f[3]}</span></div>`).join('');
@@ -537,8 +555,9 @@ function renderMatchPanel(){
  $('#matchPanel').innerHTML=fixtureRows(list);
  $('#matchNote').textContent=LEAGUE_KEYS[curLeague]+' — full next round shown ('+list.length+' matches), checked 24 Dec 2026. Kick-off times GMT and subject to change.';
  document.querySelectorAll('[data-match-league]').forEach(x=>x.classList.toggle('on',x.dataset.matchLeague===curLeague));}
+function scrollToMatches(smooth){const panel=document.getElementById('league-matches');if(!panel)return;const header=document.querySelector('header');const offset=(header?header.offsetHeight:0)+10;const top=Math.max(0,panel.getBoundingClientRect().top+window.scrollY-offset);try{window.scrollTo({top:top,behavior:smooth?'smooth':'instant'});}catch(e){window.scrollTo(0,top);}}
 function selectCup(key,opts){opts=opts||{};if(!CUP_FIXTURES[key])return;curGroup='cups';curCup=key;renderMatchPanel();
- if(opts.scroll!==false){const panel=document.getElementById('league-matches');if(panel)panel.scrollIntoView({behavior:opts.smooth===false?'auto':'smooth',block:'start'});}
+ if(opts.scroll!==false)scrollToMatches(opts.smooth!==false);
  if(opts.hash!==false)history.replaceState(null,'','#cup-matches-'+key);}
 function selectLeague(key,opts){opts=opts||{};if(!LEAGUES[key])return;curGroup='leagues';curLeague=key;if(opts.widget)curWidget=opts.widget;else if(opts.table!==false)curWidget='table';
  document.querySelectorAll('[data-league]').forEach(x=>x.classList.toggle('on',x.dataset.league===key));
@@ -547,27 +566,34 @@ function selectLeague(key,opts){opts=opts||{};if(!LEAGUES[key])return;curGroup='
  filter=LEAGUE_KEYS[key];shown=6;
  document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.filter===filter));
  renderGrid();renderWidget();renderMatchPanel();
- if(opts.scroll!==false){const panel=document.getElementById('league-matches');if(panel)panel.scrollIntoView({behavior:opts.smooth===false?'auto':'smooth',block:'start'});}
+ if(opts.scroll!==false)scrollToMatches(opts.smooth!==false);
  if(opts.hash!==false)history.replaceState(null,'','#league-matches-'+key);}
 document.querySelectorAll('[data-league]').forEach(b=>b.addEventListener('click',()=>selectLeague(b.dataset.league,{scroll:false,table:false})));
 document.querySelectorAll('[data-match-league]').forEach(b=>b.addEventListener('click',()=>selectLeague(b.dataset.matchLeague,{scroll:false})));
 document.querySelectorAll('[data-match-cup]').forEach(b=>b.addEventListener('click',()=>selectCup(b.dataset.matchCup,{scroll:false})));
 document.querySelectorAll('[data-match-group]').forEach(b=>b.addEventListener('click',()=>{curGroup=b.dataset.matchGroup;renderMatchPanel();history.replaceState(null,'',curGroup==='cups'?'#cup-matches-'+curCup:'#league-matches-'+curLeague);}));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cup-link]');if(c){e.preventDefault();selectCup(c.dataset.cupLink);return;}const a=e.target.closest('[data-league-link]');if(!a)return;e.preventDefault();selectLeague(a.dataset.leagueLink);});
-(function(){const cm=location.hash.match(/^#cup-matches-(ucl|europa|conference|facup|copa|coppa|dfb|coupe)$/);if(cm){setTimeout(()=>selectCup(cm[1],{smooth:false}),60);return;}
- const m=location.hash.match(/^#(?:league-matches|leagues)-(pl|laliga|bundesliga|seriea|ligue1)$/);if(m)setTimeout(()=>selectLeague(m[1],{smooth:false}),60);
- else if(location.hash==='#leagues'||location.hash==='#league-matches')setTimeout(()=>{const panel=document.getElementById('league-matches');if(panel)panel.scrollIntoView({block:'start'});},60);})();
+function applyHashScroll(smoothPlain){const cm=location.hash.match(/^#cup-matches-(ucl|europa|conference|facup|copa|coppa|dfb|coupe)$/);if(cm){selectCup(cm[1],{smooth:false});return true;}
+ const m=location.hash.match(/^#(?:league-matches|leagues)-(pl|laliga|bundesliga|seriea|ligue1)$/);if(m){selectLeague(m[1],{smooth:false});return true;}
+ if(location.hash==='#leagues'||location.hash==='#league-matches'){scrollToMatches(!!smoothPlain);return true;}return false;}
+(function(){if(!applyHashScroll())return;if('scrollRestoration' in history)history.scrollRestoration='manual';
+ let cancelled=false;const cancel=()=>{cancelled=true;};
+ addEventListener('wheel',cancel,{passive:true,once:true});addEventListener('touchmove',cancel,{passive:true,once:true});addEventListener('keydown',cancel,{once:true});
+ const again=()=>{if(!cancelled)applyHashScroll();};
+ requestAnimationFrame(again);setTimeout(again,250);addEventListener('load',again);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);})();
+addEventListener('hashchange',()=>{applyHashScroll(true);});
 // transfer centre
-$('#deals').innerHTML=DEALS.map(d=>`<article class="deal reveal"><span class="chip">${d[2]}</span><h3>${esc(d[0])}</h3><p><b>${esc(d[1])}</b></p><p>${esc(d[5])}</p><div class="meta"><span>${esc(d[3])}</span></div><div class="meter" title="Reliability ${d[4]}/5"><i style="width:${d[4]*20}%"></i></div><small style="color:var(--mut)">Reliability ${d[4]}/5 — ${d[2]==='Official'?'confirmed':'reported, not a done deal'}</small></article>`).join('');
+const DEAL_ARTICLE=[5,4,4,2];$('#deals').innerHTML=DEALS.map((d,i)=>`<article class="deal reveal"><a class="cardlink" href="article/${DEAL_ARTICLE[i]}/"><span class="chip">${d[2]}</span><h3>${esc(d[0])}</h3><p><b>${esc(d[1])}</b></p><p>${esc(d[5])}</p><div class="meta"><span>${esc(d[3])}</span></div><div class="meter" title="Reliability ${d[4]}/5"><i style="width:${d[4]*20}%"></i></div><small style="color:var(--mut)">Reliability ${d[4]}/5 — ${d[2]==='Official'?'confirmed':'reported, not a done deal'}</small></a></article>`).join('');
 // category splits
 function split(el,cats){const list=sorted.filter(p=>cats.includes(p.category));if(!list.length){el.innerHTML='<p style="color:var(--mut)">Stories landing here soon.</p>';return;}
  const f=list[0],rest=list.slice(1,4);
- el.innerHTML=`<article class="feature reveal"><a class="cardlink" href="article/${f.id}/"><img src="${f.img}" alt="${esc(f.alt)}" loading="lazy"><div><span class="chip">${f.category}</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p><div class="meta" style="color:#c3ccd6"><span>${rel(f.date)}</span><span>${readTime(f)}</span></div></div></a></article>
+ el.innerHTML=`<article class="feature reveal"><a class="cardlink" href="article/${f.id}/"><img src="${f.img}" alt="${esc(f.alt)}" loading="lazy"><div class="featurebody"><span class="chip">${f.category}</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p><div class="meta" style="color:#c3ccd6"><span>${rel(f.date)}</span><span>${readTime(f)}</span></div></div></a></article>
  <div class="list">${rest.map(p=>`<a class="row" href="article/${p.id}/"><img src="${p.img}" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">${p.category}</span><b style="display:block;margin-top:5px">${esc(p.title)}</b><small style="color:var(--mut)">${rel(p.date)} · ${readTime(p)}</small></span></a>`).join('')||'<p style="color:var(--mut)">More stories landing here soon.</p>'}</div>`;}
 split($('#europeSplit'),['Champions League','Transfers']);
 split($('#intlSplit'),['International']);
 // opinion = three most recent as debate cards
-$('#opinion').innerHTML=sorted.slice(0,3).map(p=>`<article class="op reveal"><span class="chip">${p.category}</span><h3><a href="article/${p.id}/">${esc(p.title)}</a></h3><p>${esc(p.excerpt)}</p><div class="byline"><span class="avatar">FB</span><span>FootyBusters Team<small style="display:block;color:var(--mut)">${rel(p.date)}</small></span></div></article>`).join('');
+$('#opinion').innerHTML=sorted.slice(0,3).map(p=>`<article class="op reveal"><a class="cardlink" href="article/${p.id}/"><span class="chip">${p.category}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><div class="byline"><span class="avatar">FB</span><span>FootyBusters Team<small style="display:block;color:var(--mut)">${rel(p.date)}</small></span></div></a></article>`).join('');
 // search
 const overlay=$('#searchOverlay');
 $('#searchBtn').addEventListener('click',()=>{overlay.classList.add('open');$('#searchInput').focus();});
