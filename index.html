@@ -152,6 +152,143 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;margin-top:20px}
 .sharebtn{display:inline-block;background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;margin-right:8px;cursor:pointer}
 .comments-soon{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:20px;color:var(--mut);margin-top:30px}
 .cardlink{display:block}
+
+/* ===== mobile fix 24 Dec 2026: JS-generated markup + phone layout ===== */
+img{max-width:100%}
+.hero>*,.latest>*,.split>*,.grid>*,.deals>*,.previews>*,.opinion>*,.rail>*{min-width:0}
+.lead .cardlink,.feature .cardlink{height:100%}
+.match .comp{display:block;color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match .vs{display:block;margin:4px 0 0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.trend b{display:block;font-size:15px;line-height:1.3;overflow-wrap:break-word}
+.trend small{display:block;margin-top:3px}
+.trend>span:last-child{min-width:0}
+#widget .row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);min-width:0}
+#widget .row:first-child{border-top:0}
+#widget .crest{width:32px;height:32px;border-radius:9px;font-size:12px;flex:none;margin:0}
+#widget .pos{flex:none;margin-right:0}
+.clubname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.clubname small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#widget .row b{flex:none;white-space:nowrap}
+.list a.row{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.list a.row:first-child{border-top:0}
+.list a.row b{overflow-wrap:break-word}
+.deal h3{margin:12px 0 8px;font-size:17px;line-height:1.35;overflow-wrap:break-word}
+.meter{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.preview h3{font-size:19px;line-height:1.3;margin:14px 0 6px;overflow-wrap:break-word}
+.op h3{font-size:19px;line-height:1.3;margin:12px 0 8px;overflow-wrap:break-word}
+.op p{color:var(--mut);font-size:14px;line-height:1.55;margin:0 0 16px}
+.articlewrap .standfirst{color:var(--mut);font-size:19px;line-height:1.6}
+.articlewrap .body{overflow-wrap:break-word}
+.articlewrap .body table{max-width:100%}
+.statsbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{padding:0 14px}
+ .nav{gap:10px;height:60px}
+ .logo{gap:9px;min-width:0}
+ .mark{width:36px;height:36px;font-size:20px;border-radius:10px;flex:none}
+ .logo b{font-size:23px;white-space:nowrap}
+ .logo small{font-size:8.5px;letter-spacing:.18em;white-space:nowrap}
+ .actions{gap:6px;flex:none}
+ .iconbtn{width:40px;height:40px;flex:none}
+ #liveViewersPill{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;font-size:11.5px;padding:8px 12px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+ .livein{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 14px;scrollbar-width:none}
+ .livetag{flex:none;grid-column:auto;padding:12px 14px 12px 0;font-size:11px}
+ .match{flex:0 0 57%;scroll-snap-align:start;border-top:0;border-left:1px solid var(--line);padding:10px 12px}
+ .match:nth-child(odd){padding-left:12px;border-left:1px solid var(--line)}
+ .ticker{font-size:12.5px;padding-top:10px;gap:10px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 0 4px}
+ .lead{min-height:470px;border-radius:20px}
+ .leadbody{padding:20px 18px}
+ .lead h1{font-size:37px;line-height:.95;margin:12px 0 10px;overflow-wrap:break-word}
+ .lead p{font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .chip{font-size:10px;padding:6px 9px}
+ .side{gap:12px}
+ .minicard{min-height:150px;border-radius:18px}
+ .minicard>div{left:0;right:0;padding:16px}
+ .minicard h3{font-size:17px;overflow-wrap:break-word}
+ section{padding:30px 0 4px}
+ .sechead{margin-bottom:14px;gap:10px}
+ .sechead h2{font-size:32px}
+ .sechead p{font-size:13.5px;line-height:1.5}
+ .seemore{min-height:42px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 14px;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;min-height:42px;padding:0 15px;white-space:nowrap}
+ .latest{grid-template-columns:minmax(0,1fr);gap:20px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .card{border-radius:18px}
+ .card .ph{aspect-ratio:16/9}
+ .card .bd{padding:16px}
+ .card h3{font-size:19px;overflow-wrap:break-word}
+ .card p{font-size:14.5px}
+ .rail{grid-template-columns:minmax(0,1fr);gap:14px}
+ .panel{padding:16px;border-radius:18px}
+ .panel h3{font-size:24px}
+ .leaguetabs{margin:0 -16px 2px;padding:0 16px 10px;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+ .leaguetabs button{min-height:40px;padding:9px 13px;font-size:12.5px}
+ .minitabs button{min-height:40px}
+ #widget .row{gap:8px;padding:9px 0}
+ .trend{gap:11px;padding:12px 0}
+ .trend .n{font-size:32px;width:28px}
+ .transfer{padding:20px 16px;border-radius:22px}
+ .deals{grid-template-columns:minmax(0,1fr);gap:12px}
+ .deal{padding:17px}
+ .previews{grid-template-columns:minmax(0,1fr);gap:12px}
+ .preview{padding:18px}
+ .preview h3{font-size:18px}
+ .split{grid-template-columns:minmax(0,1fr);gap:14px}
+ .feature{min-height:340px;border-radius:20px}
+ .feature>div{left:0;right:0;padding:20px}
+ .feature h3{font-size:31px;overflow-wrap:break-word}
+ .feature p{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .list{padding:4px 16px;border-radius:20px}
+ .list a.row{gap:12px;padding:14px 0}
+ .list a.row img{width:72px!important;height:56px!important}
+ .opinion{grid-template-columns:minmax(0,1fr);gap:12px}
+ .op{padding:19px}
+ .news{margin:36px 0;padding:28px 20px;border-radius:24px;grid-template-columns:minmax(0,1fr);gap:20px}
+ .news h2{font-size:38px}
+ .news p{font-size:15px}
+ .news:after{font-size:130px;top:-24px}
+ .newsform{flex-direction:column;border-radius:18px;gap:6px;padding:6px}
+ .newsform input{padding:14px 12px;font-size:16px}
+ .newsform button{min-height:48px;padding:13px}
+ footer{padding:32px 0 44px}
+ .foot{grid-template-columns:1fr 1fr;gap:22px 18px}
+ .foot>div:first-child{grid-column:span 2}
+ .foot a{padding:9px 0}
+ .overlay{padding:12px}
+ .sheet{margin:2vh auto;padding:20px 16px;border-radius:20px}
+ .sheet input[type=search]{font-size:16px;padding:14px}
+ .result{gap:12px;padding:14px 0;align-items:center}
+ .result img{width:64px!important;height:48px!important}
+ .reader h2{font-size:34px}
+ .reader .body{font-size:17px;line-height:1.7}
+ .articlewrap{padding:20px 16px 48px}
+ .articlewrap h1{font-size:36px;overflow-wrap:break-word}
+ .articlewrap .standfirst{font-size:16.5px;line-height:1.55}
+ .articlewrap .heroimg{aspect-ratio:16/10;border-radius:16px;margin:16px 0}
+ .articlewrap .body{font-size:17px;line-height:1.72}
+ .articlewrap .body h2{font-size:27px;margin:28px 0 8px}
+ .inline-figure{margin:20px 0}
+ .inline-figure img{border-radius:14px}
+ .statsbox{padding:15px 13px;margin:18px 0;border-radius:14px}
+ .statsbox table{font-size:13.5px}
+ .statsbox th,.statsbox td{padding:7px 6px}
+ .sharebtn{padding:11px 15px;margin:0 8px 8px 0;min-height:44px}
+ .comments-soon{padding:16px}
+}
+@media(max-width:380px){
+ .logo small{display:none}
+ .logo b{font-size:22px}
+ .lead{min-height:440px}
+ .lead h1{font-size:34px}
+ .match{flex-basis:64%}
+ .foot{grid-template-columns:minmax(0,1fr)}
+ .foot>div:first-child{grid-column:auto}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -230,7 +367,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function rel(d){const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' hrs ago';return Math.round(s/86400)+' days ago';}
 function readTime(p){return Math.max(2,Math.round(p.body.replace(/<[^>]+>/g,' ').split(/\s+/).length/180))+' min read';}
 const sorted=[...BUILTIN_POSTS].sort((a,b)=>new Date(b.date)-new Date(a.date));
-function card(p,cls){return `<article class="${cls||'news'} reveal"><a class="cardlink" href="article/${p.id}/"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="bd"><span class="chip">${p.category}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><div class="meta"><span>${rel(p.date)}</span><span>${readTime(p)}</span></div></div></a></article>`;}
+function card(p,cls){return `<article class="${cls||'card'} reveal"><a class="cardlink" href="article/${p.id}/"><div class="ph"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"></div><div class="bd"><span class="kicker">${p.category}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><div class="meta"><span>${rel(p.date)}</span><span>${readTime(p)}</span></div></div></a></article>`;}
 // hero
 const lead=sorted[0],side=sorted.slice(1,4);
 $('#hero').innerHTML=`<article class="lead reveal"><a class="cardlink" href="article/${lead.id}/"><img src="${lead.img}" alt="${esc(lead.alt)}"><div class="leadbody"><span class="chip">● Top story</span> <span class="chip ghost">${lead.category}</span><h1>${esc(lead.title)}</h1><p>${esc(lead.excerpt)}</p><div class="meta"><span>By <b>FootyBusters Team</b></span><span>${rel(lead.date)}</span><span>${readTime(lead)}</span></div></div></a></article>
@@ -251,8 +388,8 @@ $('#trending').innerHTML=sorted.slice(0,5).map((p,i)=>`<a class="trend" href="ar
 // top-five leagues table / scorers widget
 let curLeague='pl',curWidget='table';
 function renderWidget(){const L=LEAGUES[curLeague];
- if(curWidget==='table'){$('#widget').innerHTML=L.table.map(r=>`<div class="row"><span class="pos${r[0]<=4?' ucl':''}">${r[0]}</span><span class="crest">${r[1].slice(0,2).toUpperCase()}</span><span style="flex:1">${r[1]}<small style="display:block;color:var(--mut)">P${r[2]} \u00b7 GD ${r[3]>0?'+':''}${r[3]}</small></span><b>${r[4]} pts</b></div>`).join('');}
- else{$('#widget').innerHTML=L.scorers.map((r,i)=>`<div class="row"><span class="pos">${i+1}</span><span style="flex:1">${r[0]}<small style="display:block;color:var(--mut)">${r[1]}</small></span><b>${r[2]} goals</b></div>`).join('');}
+ if(curWidget==='table'){$('#widget').innerHTML=L.table.map(r=>`<div class="row"><span class="pos${r[0]<=4?' ucl':''}">${r[0]}</span><span class="crest">${r[1].slice(0,2).toUpperCase()}</span><span class="clubname">${r[1]}<small style="display:block;color:var(--mut)">P${r[2]} \u00b7 GD ${r[3]>0?'+':''}${r[3]}</small></span><b>${r[4]} pts</b></div>`).join('');}
+ else{$('#widget').innerHTML=L.scorers.map((r,i)=>`<div class="row"><span class="pos">${i+1}</span><span class="clubname">${r[0]}<small style="display:block;color:var(--mut)">${r[1]}</small></span><b>${r[2]} goals</b></div>`).join('');}
  $('#widgetNote').textContent=L.note;}
 renderWidget();
 document.querySelectorAll('[data-widget]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-widget]').forEach(x=>x.classList.toggle('on',x===b));curWidget=b.dataset.widget;renderWidget();}));
@@ -267,7 +404,7 @@ $('#previews').innerHTML=FIXTURES.map(f=>`<article class="preview reveal"><span 
 function split(el,cats){const list=sorted.filter(p=>cats.includes(p.category));if(!list.length){el.innerHTML='<p style="color:var(--mut)">Stories landing here soon.</p>';return;}
  const f=list[0],rest=list.slice(1,4);
  el.innerHTML=`<article class="feature reveal"><a class="cardlink" href="article/${f.id}/"><img src="${f.img}" alt="${esc(f.alt)}" loading="lazy"><div><span class="chip">${f.category}</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p><div class="meta" style="color:#c3ccd6"><span>${rel(f.date)}</span><span>${readTime(f)}</span></div></div></a></article>
- <div class="list">${rest.map(p=>`<a class="row" href="article/${p.id}/"><img src="${p.img}" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1"><span class="chip">${p.category}</span><b style="display:block;margin-top:5px">${esc(p.title)}</b><small style="color:var(--mut)">${rel(p.date)} · ${readTime(p)}</small></span></a>`).join('')||'<p style="color:var(--mut)">More stories landing here soon.</p>'}</div>`;}
+ <div class="list">${rest.map(p=>`<a class="row" href="article/${p.id}/"><img src="${p.img}" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">${p.category}</span><b style="display:block;margin-top:5px">${esc(p.title)}</b><small style="color:var(--mut)">${rel(p.date)} · ${readTime(p)}</small></span></a>`).join('')||'<p style="color:var(--mut)">More stories landing here soon.</p>'}</div>`;}
 split($('#europeSplit'),['Champions League','Transfers']);
 split($('#intlSplit'),['International']);
 // opinion = three most recent as debate cards
@@ -279,7 +416,7 @@ overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[d
 document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('open');});
 $('#searchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
  const hits=q?sorted.filter(p=>(p.title+' '+p.excerpt+' '+p.category+' '+p.tags.join(' ')).toLowerCase().includes(q)):[];
- $('#searchResults').innerHTML=hits.map(p=>`<a class="result" href="article/${p.id}/"><img src="${p.img}" alt="" style="width:76px;height:54px;border-radius:9px;flex:none"><span><b>${esc(p.title)}</b><small style="display:block;color:var(--mut)">${p.category} · ${rel(p.date)}</small></span></a>`).join('')||(q?'<p style="color:var(--mut)">No stories match that yet.</p>':'');});
+ $('#searchResults').innerHTML=hits.map(p=>`<a class="result" href="article/${p.id}/"><img src="${p.img}" alt="" style="width:76px;height:54px;border-radius:9px;flex:none"><span style="flex:1;min-width:0"><b>${esc(p.title)}</b><small style="display:block;color:var(--mut)">${p.category} · ${rel(p.date)}</small></span></a>`).join('')||(q?'<p style="color:var(--mut)">No stories match that yet.</p>':'');});
 // theme
 const savedTheme=localStorage.getItem('fb_theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme;
 $('#themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('fb_theme',next);});
