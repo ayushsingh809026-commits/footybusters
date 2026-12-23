@@ -293,6 +293,44 @@ img{max-width:100%}
  .foot{grid-template-columns:minmax(0,1fr)}
  .foot>div:first-child{grid-column:auto}
 }
+/* comments + likes (article pages) */
+.fb-comments{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.fb-comments h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;font-size:32px;margin:0 0 6px}
+.fb-like-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 20px}
+.fb-like-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:0 18px;min-height:44px;font-weight:800}
+.fb-like-btn[aria-pressed="true"]{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.fb-like-btn:disabled{opacity:.55;cursor:default}
+.fb-count{color:var(--mut);font-weight:700;font-size:14px}
+.fb-auth,.fb-comment-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 18px}
+.fb-auth h3,.fb-comment-form h3{margin:0 0 4px;font-size:17px}
+.fb-auth p,.fb-comment-form p{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 12px}
+.fb-field{margin:0 0 10px}
+.fb-field label{display:block;font-size:13px;font-weight:800;margin:0 0 5px}
+.fb-field input,.fb-field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 13px;font:inherit;font-size:16px}
+.fb-field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.fb-auth-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb-btn{background:var(--lime);color:var(--limeink);border:0;border-radius:99px;padding:0 20px;min-height:44px;font-weight:900}
+.fb-btn.secondary{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.fb-btn:disabled{opacity:.55;cursor:default}
+.fb-msg{font-size:14px;font-weight:700;margin:12px 0 0;min-height:20px;color:var(--mut)}
+.fb-signedin{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 18px;font-weight:700}
+.fb-signedin .fb-btn{margin-left:auto}
+.fb-comment-list{display:grid;gap:12px}
+.fb-comment{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.fb-comment-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.fb-comment-name{font-weight:900;overflow-wrap:anywhere}
+.fb-comment-time{color:var(--mut);font-size:12.5px;font-weight:700}
+.fb-comment-body{margin:7px 0 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-delete{margin-left:auto;background:none;border:0;color:var(--red);font-weight:800;font-size:13px;min-height:44px;padding:0 4px}
+.fb-empty,.fb-unavailable{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:20px;line-height:1.55}
+.fb-charcount{color:var(--mut);font-size:12.5px;font-weight:700;text-align:right;margin:-4px 0 10px}
+@media(max-width:640px){
+ .fb-comments h2{font-size:28px}
+ .fb-auth,.fb-comment-form{padding:16px}
+ .fb-auth-actions .fb-btn{flex:1}
+ .fb-signedin .fb-btn{margin-left:0}
+ .fb-like-btn{padding:0 16px}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -328,7 +366,15 @@ img{max-width:100%}
 <a class="sharebtn" href="https://wa.me/?text=Boxing%20Day%20Is%20Back%3A%20Seven%20Premier%20League%20Games%2C%20Newcastle%20v%20Man%20City%20to%20Finish%20%E2%80%94%20https%3A%2F%2Ffootybusters.dpdns.org%2Farticle%2F6%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
 <button class="sharebtn" id="copyBtn">Copy link</button></p>
 <p style="color:var(--mut);font-size:13px">Main source: <a href="https://talksport.com/football/4685107/premier-league-christmas-fixture-schedule-dates-times-radio-tv-boxing-day/" rel="noopener" style="text-decoration:underline">talkSPORT festive fixture schedule, Dec 2026</a></p>
-<div class="comments-soon"><b style="color:var(--ink)">Comments are launching soon.</b><br>Reader accounts, likes and comments are being set up for FootyBusters separately so they never mix with our sister site. Until then, share the story and argue about it with your friends.</div>
+<section class="fb-comments" id="fbComments" aria-label="Comments">
+<h2>Comments</h2>
+<div class="fb-like-row">
+<button class="fb-like-btn" id="fbLikeBtn" type="button" aria-pressed="false" disabled>♥ <span id="fbLikeLabel">Like</span></button>
+<span class="fb-count" id="fbLikeCount"></span>
+<span class="fb-count" id="fbCommentCount"></span>
+</div>
+<div id="fbCommentsBody"><p class="fb-empty">Loading comments…</p></div>
+</section>
 <p style="margin-top:30px"><a href="../../#latest" style="font-weight:800">← More football stories</a></p>
 </main>
 <script>document.getElementById('copyBtn').addEventListener('click',function(){navigator.clipboard.writeText('https://footybusters.dpdns.org/article/6/').then(function(){document.getElementById('copyBtn').textContent='Link copied ✓';});});</script>
@@ -356,4 +402,146 @@ var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',functi
  ch.on('presence',{event:'sync'},render).on('presence',{event:'join'},render).on('presence',{event:'leave'},render)
  .subscribe(function(st){if(st==='SUBSCRIBED'){ch.track({online_at:new Date().toISOString()});render();}});
 }catch(e){}})();</script>
+<script>(function(){
+var POST_ID=6,OWNER_UID='e26992b5-80dd-4d35-bf1e-02cb37f38ee6';
+var bodyEl=document.getElementById('fbCommentsBody');
+var likeBtn=document.getElementById('fbLikeBtn'),likeLabel=document.getElementById('fbLikeLabel');
+var likeCountEl=document.getElementById('fbLikeCount'),commentCountEl=document.getElementById('fbCommentCount');
+if(!bodyEl||!window.supabase)return;
+var sb=window.supabase.createClient('https://yvcmaswrstjsxhveevir.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y21hc3dyc3Rqc3hodmVldmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MzgzMzAsImV4cCI6MjExMTAxNDMzMH0.5PvGDgEMdlED1vPHnSRxx6-rLwUjDGSc64ECG9amvoU');
+var user=null,comments=[],likeTotal=0,likedByMe=false,ready=false,busy=false;
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function relTime(iso){var s=Math.max(1,Math.floor((Date.now()-new Date(iso).getTime())/1000));
+ if(s<60)return 'just now';var m=Math.floor(s/60);if(m<60)return m+(m===1?' minute ago':' minutes ago');
+ var h=Math.floor(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+ var d=Math.floor(h/24);if(d<30)return d+(d===1?' day ago':' days ago');
+ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function displayName(u){if(!u)return 'Reader';var md=u.user_metadata||{};
+ var n=(md.display_name||md.full_name||'').trim();if(n)return n.slice(0,60);
+ return (u.email||'Reader').split('@')[0].slice(0,60)||'Reader';}
+function setCounts(){likeCountEl.textContent=ready?(likeTotal+(likeTotal===1?' like':' likes')):'';
+ commentCountEl.textContent=ready?('· '+comments.length+(comments.length===1?' comment':' comments')):'';
+ likeBtn.setAttribute('aria-pressed',likedByMe?'true':'false');
+ likeLabel.textContent=likedByMe?'Liked':'Like';likeBtn.disabled=!ready||busy;}
+function showUnavailable(){ready=false;setCounts();bodyEl.textContent='';
+ var box=el('div','fb-unavailable');var b=el('b',null,'Comments are opening soon.');
+ box.appendChild(b);box.appendChild(document.createElement('br'));
+ box.appendChild(document.createTextNode('Reader accounts, likes and comments are being set up for FootyBusters. Until then, share the story and argue about it with your friends.'));
+ bodyEl.appendChild(box);}
+function field(labelText,id,type,attrs){var wrap=el('div','fb-field');
+ var lab=el('label',null,labelText);lab.htmlFor=id;wrap.appendChild(lab);
+ var input=document.createElement(type==='textarea'?'textarea':'input');
+ input.id=id;if(type!=='textarea')input.type=type;
+ Object.keys(attrs||{}).forEach(function(k){input.setAttribute(k,attrs[k]);});
+ wrap.appendChild(input);return{wrap:wrap,input:input};}
+function render(){
+ if(!ready)return;setCounts();bodyEl.textContent='';
+ if(user){
+  var bar=el('div','fb-signedin');
+  bar.appendChild(el('span',null,'Signed in as '+displayName(user)));
+  var out=el('button','fb-btn secondary','Sign out');out.type='button';
+  out.addEventListener('click',function(){sb.auth.signOut();});
+  bar.appendChild(out);bodyEl.appendChild(bar);
+  var form=document.createElement('form');form.className='fb-comment-form';
+  form.appendChild(el('h3',null,'Join the debate'));
+  var ta=field('Your comment','fbCommentBody','textarea',{maxlength:'1000',required:'required',placeholder:'Keep it about the football. No abuse, no spam.'});
+  form.appendChild(ta.wrap);
+  var counter=el('div','fb-charcount','0 / 1000');form.appendChild(counter);
+  ta.input.addEventListener('input',function(){counter.textContent=ta.input.value.length+' / 1000';});
+  var post=el('button','fb-btn','Post comment');post.type='submit';form.appendChild(post);
+  var msg=el('p','fb-msg','');msg.setAttribute('role','status');form.appendChild(msg);
+  form.addEventListener('submit',function(ev){ev.preventDefault();if(busy)return;
+   var text=ta.input.value.trim();
+   if(!text){msg.textContent='Write something first.';return;}
+   busy=true;post.disabled=true;msg.textContent='Posting…';
+   sb.from('fb_comments').insert({post_id:POST_ID,user_id:user.id,display_name:displayName(user),body:text})
+    .select('id,user_id,display_name,body,created_at').single()
+    .then(function(r){busy=false;post.disabled=false;
+     if(r.error){msg.textContent='Could not post your comment. Please try again.';return;}
+     comments.unshift(r.data);render();})
+    .catch(function(){busy=false;post.disabled=false;msg.textContent='Could not post your comment. Please try again.';});});
+  bodyEl.appendChild(form);
+ }else{
+  var auth=document.createElement('form');auth.className='fb-auth';
+  auth.appendChild(el('h3',null,'Sign in to comment and like'));
+  auth.appendChild(el('p',null,'No guest comments — an account keeps spam and abuse down. New here? Create a free account with your email.'));
+  var nameF=field('Display name (new accounts)','fbAuthName','text',{maxlength:'60',autocomplete:'nickname',placeholder:'e.g. GoonerFromDelhi'});
+  var emailF=field('Email','fbAuthEmail','email',{required:'required',autocomplete:'email',placeholder:'your@email.com'});
+  var passF=field('Password','fbAuthPass','password',{required:'required',minlength:'6',autocomplete:'current-password',placeholder:'At least 6 characters'});
+  auth.appendChild(nameF.wrap);auth.appendChild(emailF.wrap);auth.appendChild(passF.wrap);
+  var actions=el('div','fb-auth-actions');
+  var signIn=el('button','fb-btn','Sign in');signIn.type='submit';
+  var signUp=el('button','fb-btn secondary','Create account');signUp.type='button';
+  actions.appendChild(signIn);actions.appendChild(signUp);auth.appendChild(actions);
+  var amsg=el('p','fb-msg','');amsg.setAttribute('role','status');auth.appendChild(amsg);
+  function creds(){return{email:emailF.input.value.trim().toLowerCase(),password:passF.input.value};}
+  auth.addEventListener('submit',function(ev){ev.preventDefault();if(busy)return;
+   var c=creds();if(!c.email||!c.password){amsg.textContent='Enter your email and password.';return;}
+   busy=true;signIn.disabled=true;signUp.disabled=true;amsg.textContent='Signing in…';
+   sb.auth.signInWithPassword(c).then(function(r){busy=false;signIn.disabled=false;signUp.disabled=false;
+    if(r.error)amsg.textContent='Sign-in failed: '+r.error.message;})
+   .catch(function(){busy=false;signIn.disabled=false;signUp.disabled=false;amsg.textContent='Sign-in failed. Please try again.';});});
+  signUp.addEventListener('click',function(){if(busy)return;
+   var c=creds(),name=nameF.input.value.trim();
+   if(!c.email||c.password.length<6){amsg.textContent='Enter an email and a password of at least 6 characters.';return;}
+   busy=true;signIn.disabled=true;signUp.disabled=true;amsg.textContent='Creating your account…';
+   sb.auth.signUp({email:c.email,password:c.password,options:{data:{display_name:name||c.email.split('@')[0]},emailRedirectTo:location.href.split('#')[0]}})
+   .then(function(r){busy=false;signIn.disabled=false;signUp.disabled=false;
+    if(r.error){amsg.textContent='Could not create account: '+r.error.message;return;}
+    if(!r.data.session)amsg.textContent='Account created — check your email to confirm it, then sign in here.';
+    else amsg.textContent='Welcome to FootyBusters — you are signed in.';})
+   .catch(function(){busy=false;signIn.disabled=false;signUp.disabled=false;amsg.textContent='Could not create account. Please try again.';});});
+  bodyEl.appendChild(auth);
+ }
+ if(!comments.length){bodyEl.appendChild(el('p','fb-empty','Be the first to comment.'));return;}
+ var list=el('div','fb-comment-list');
+ comments.forEach(function(c){
+  var card=el('article','fb-comment');var head=el('div','fb-comment-head');
+  head.appendChild(el('span','fb-comment-name',c.display_name||'Reader'));
+  var t=el('time','fb-comment-time',relTime(c.created_at));t.dateTime=c.created_at;head.appendChild(t);
+  if(user&&(user.id===c.user_id||user.id===OWNER_UID)){
+   var del=el('button','fb-delete','Delete');del.type='button';
+   del.setAttribute('aria-label','Delete this comment');
+   del.addEventListener('click',function(){if(busy)return;
+    if(!confirm('Delete this comment?'))return;busy=true;del.disabled=true;
+    sb.from('fb_comments').delete().eq('id',c.id).then(function(r){busy=false;
+     if(r.error){del.disabled=false;alert('Could not delete that comment.');return;}
+     comments=comments.filter(function(x){return x.id!==c.id;});render();})
+    .catch(function(){busy=false;del.disabled=false;alert('Could not delete that comment.');});});
+   head.appendChild(del);}
+  card.appendChild(head);card.appendChild(el('p','fb-comment-body',c.body));list.appendChild(card);});
+ bodyEl.appendChild(list);}
+likeBtn.addEventListener('click',function(){
+ if(!ready||busy)return;
+ if(!user){var e=document.getElementById('fbAuthEmail');
+  document.getElementById('fbComments').scrollIntoView({behavior:'smooth'});
+  if(e)setTimeout(function(){e.focus({preventScroll:true});},450);return;}
+ busy=true;var wasLiked=likedByMe;likedByMe=!wasLiked;likeTotal+=likedByMe?1:-1;setCounts();
+ var q=likedByMe?sb.from('fb_likes').insert({post_id:POST_ID,user_id:user.id})
+  :sb.from('fb_likes').delete().eq('post_id',POST_ID).eq('user_id',user.id);
+ q.then(function(r){busy=false;
+   if(r.error){likedByMe=wasLiked;likeTotal+=wasLiked?1:-1;}
+   setCounts();})
+  .catch(function(){busy=false;likedByMe=wasLiked;likeTotal+=wasLiked?1:-1;setCounts();});});
+function load(){
+ Promise.all([
+  sb.from('fb_comments').select('id,user_id,display_name,body,created_at').eq('post_id',POST_ID).order('created_at',{ascending:false}).limit(100),
+  sb.from('fb_likes').select('user_id').eq('post_id',POST_ID),
+  sb.auth.getSession()
+ ]).then(function(rs){
+  if(rs[0].error||rs[1].error){showUnavailable();return;}
+  comments=rs[0].data||[];likeTotal=(rs[1].data||[]).length;
+  user=rs[2].data&&rs[2].data.session?rs[2].data.session.user:null;
+  likedByMe=!!user&&(rs[1].data||[]).some(function(r){return r.user_id===user.id;});
+  ready=true;render();
+ }).catch(showUnavailable);}
+sb.auth.onAuthStateChange(function(_ev,session){
+ var next=session?session.user:null;
+ if((next&&next.id)!==(user&&user.id)){user=next;
+  if(ready){sb.from('fb_likes').select('user_id').eq('post_id',POST_ID).then(function(r){
+   if(!r.error){likeTotal=(r.data||[]).length;
+    likedByMe=!!user&&(r.data||[]).some(function(x){return x.user_id===user.id;});}
+   render();}).catch(function(){render();});}}});
+load();
+})();</script>
 </body></html>
