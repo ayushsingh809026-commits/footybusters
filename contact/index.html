@@ -41,11 +41,6 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px}
 .subscribe{border:0;background:var(--lime);color:var(--limeink);font-weight:900;border-radius:99px;padding:0 19px;font-size:13.5px}
 .progress{height:2px;background:transparent}.progress i{display:block;height:100%;width:0;background:var(--lime)}
-/* live strip */
-.livebar{border-bottom:1px solid var(--line);background:var(--bg2)}
-.livein{display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:none}.livein::-webkit-scrollbar{display:none}
-.livetag{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px 12px 0;font-weight:900;font-size:12px;letter-spacing:.14em}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.75)}}
-.match{flex:1 1 0;min-width:0;padding:10px 13px;border-left:1px solid var(--line)}.match small{color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.match .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;white-space:nowrap;font-weight:700;margin-top:3px}.match .min{color:var(--red);font-weight:900}.match .ft{color:var(--mut)}
 /* ticker */
 .ticker{display:flex;gap:14px;align-items:center;padding:13px 0 0;font-size:13px;color:var(--mut);overflow:hidden;white-space:nowrap}.ticker b{color:var(--lime);letter-spacing:.14em;font-size:11px;flex:none}html[data-theme=light] .ticker b{color:#5d8a00}.ticker .track{overflow:hidden;flex:1;min-width:0}.ticker span{display:inline-block;animation:tick 38s linear infinite}@keyframes tick{to{transform:translateX(-55%)}}
 /* hero */
@@ -140,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;margin-top:20px}
 .reveal{transition:transform .7s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media(max-width:1020px){.links{display:none}.hero,.latest,.split,.news{grid-template-columns:1fr}.rail{position:static;grid-template-columns:1fr 1fr}.deals,.previews,.opinion{grid-template-columns:1fr 1fr}.lead{min-height:460px}.foot{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.sechead{flex-direction:column;align-items:flex-start;gap:12px}.feature .meta{margin-top:10px}.livein{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.livetag{grid-column:span 2;padding:10px 0 2px}.match{min-width:0;border-left:0;border-top:1px solid var(--line);padding:9px 10px 9px 0}.match:nth-child(odd){padding-left:10px;border-left:1px solid var(--line)}.wrap{padding:0 14px}.subscribe{display:none}.logo b{font-size:24px}.lead{min-height:560px}.leadbody{padding:22px}.lead h1{font-size:42px}.grid,.deals,.previews,.opinion,.rail{grid-template-columns:1fr}.card.wide{grid-column:span 1;display:block}.card.wide .ph{aspect-ratio:16/9.4;min-height:0}.transfer{padding:22px 16px}.news{padding:30px 22px}.newsform{flex-direction:column;border-radius:20px;gap:5px}.newsform input{padding:15px}.newsform button{padding:14px}.foot{grid-template-columns:1fr}.list .thumb{width:78px;height:62px}.feature h3{font-size:34px}.reader h2{font-size:36px}.reader .ph{height:220px}}
+@media(max-width:640px){.sechead{flex-direction:column;align-items:flex-start;gap:12px}.feature .meta{margin-top:10px}.wrap{padding:0 14px}.subscribe{display:none}.logo b{font-size:24px}.lead{min-height:560px}.leadbody{padding:22px}.lead h1{font-size:42px}.grid,.deals,.previews,.opinion,.rail{grid-template-columns:1fr}.card.wide{grid-column:span 1;display:block}.card.wide .ph{aspect-ratio:16/9.4;min-height:0}.transfer{padding:22px 16px}.news{padding:30px 22px}.newsform{flex-direction:column;border-radius:20px;gap:5px}.newsform input{padding:15px}.newsform button{padding:14px}.foot{grid-template-columns:1fr}.list .thumb{width:78px;height:62px}.feature h3{font-size:34px}.reader h2{font-size:36px}.reader .ph{height:220px}}
 
 .statsbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:22px 0}
 .statsbox table{width:100%;border-collapse:collapse;margin:12px 0}
@@ -163,8 +158,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;margin-top:20px}
 img{max-width:100%}
 .hero>*,.latest>*,.split>*,.grid>*,.deals>*,.previews>*,.opinion>*,.rail>*{min-width:0}
 .lead .cardlink,.feature .cardlink{height:100%}
-.match .comp{display:block;color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.match .vs{display:block;margin:4px 0 0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .trend b{display:block;font-size:15px;line-height:1.3;overflow-wrap:break-word}
 .trend small{display:block;margin-top:3px}
 .trend>span:last-child{min-width:0}
@@ -200,10 +193,6 @@ img{max-width:100%}
  .iconbtn{width:36px;height:36px;flex:none;font-size:15px}
  .subscribe{display:block;height:36px;padding:0 13px;font-size:12px;white-space:nowrap;flex:none}
  #liveViewersPill{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;font-size:11.5px;padding:8px 12px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.35)}
- .livein{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 14px;scrollbar-width:none}
- .livetag{flex:none;grid-column:auto;padding:12px 14px 12px 0;font-size:11px}
- .match{flex:0 0 57%;scroll-snap-align:start;border-top:0;border-left:1px solid var(--line);padding:10px 12px}
- .match:nth-child(odd){padding-left:12px;border-left:1px solid var(--line)}
  .ticker{font-size:12.5px;padding-top:10px;gap:10px}
  .hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 0 4px}
  .lead{min-height:470px;border-radius:20px}
@@ -294,7 +283,6 @@ img{max-width:100%}
  .subscribe{padding:0 11px;font-size:11.5px}
  .lead{min-height:440px}
  .lead h1{font-size:34px}
- .match{flex-basis:64%}
  .foot{grid-template-columns:minmax(0,1fr)}
  .foot>div:first-child{grid-column:auto}
 }
@@ -384,7 +372,7 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 .cupempty p{margin:8px 0 0}
 @media(max-width:640px){.grouptoggle{width:100%}.grouptoggle button{flex:1;padding:10px 8px}}
 
-/* ===== video fixes 24 Dec 2026: clickable featured cards, ticker, fixture strip ===== */
+/* ===== video fixes 24 Dec 2026: clickable featured cards, ticker ===== */
 .lead:after,.minicard:after,.feature:after{pointer-events:none}
 .lead .cardlink,.minicard .cardlink,.feature .cardlink{position:absolute;inset:0;display:block;cursor:pointer}
 .lead .cardlink:focus-visible,.minicard .cardlink:focus-visible,.feature .cardlink:focus-visible,.deal .cardlink:focus-visible,.op .cardlink:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:inherit}
@@ -396,17 +384,12 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 .ticker .ticker-copy{display:block;flex:none;white-space:nowrap;padding-right:56px;animation:none}
 .ticker:hover .ticker-inner{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
-.livetag{position:sticky;left:0;background:var(--bg2);z-index:2}
-.match{flex:0 0 238px}
-.match .comp{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
-.match .vs{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;font-size:14px}
-@media(max-width:640px){.match{flex:0 0 74%}.minicard .minibody{padding:16px}.feature .featurebody{padding:20px}}
+@media(max-width:640px){.minicard .minibody{padding:16px}.feature .featurebody{padding:20px}}
 
 /* ===== full audit fixes 24 Dec 2026 ===== */
 #newsletter{scroll-margin-top:158px}
 @media(max-width:1020px){#newsletter{scroll-margin-top:132px}}
 .ticker-copy a{color:inherit}.ticker-copy a:hover{color:var(--ink);text-decoration:underline}
-a.match{display:block;color:inherit}a.match:hover .vs{color:var(--lime)}html[data-theme=light] a.match:hover .vs{color:#5d8a00}
 .news:after{pointer-events:none}
 .sheet{position:relative}
 .minitabs button{min-width:0;padding:0 6px}
@@ -419,6 +402,20 @@ a.match{display:block;color:inherit}a.match:hover .vs{color:var(--lime)}html[dat
  .grouptoggle button{font-size:12.5px;padding:9px 4px}.fixtureline{gap:8px}.fixtureline .when{width:72px}
  .minitabs button{font-size:11.5px}.leadbody{padding:18px 16px}.sheet{padding:18px 14px}
 }
+
+a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:var(--card2)}a.fixtureline:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.fixture-chev{flex:none;color:var(--mut);font-size:20px;font-weight:800;line-height:1}a.fixtureline:hover .fixture-chev{color:var(--lime)}
+#widget a.fixture-row{cursor:pointer;border-radius:10px}#widget a.fixture-row:hover{background:var(--card2)}
+
+/* ===== mobile header/strip fixes 24 Dec 2026 (phone video) ===== */
+@media(max-width:640px){
+ /* competition strip + ticker: compact phone heights */
+ .leaguestripin{padding:3px 10px;gap:2px;scroll-padding:0 14px}
+ .leaguestripin a{padding:6px 10px;min-height:38px;font-size:12.5px}
+ .leaguestripin .strip-label{padding:6px 4px 6px 0;font-size:10px}
+ .ticker{padding-top:8px;font-size:12px;gap:8px}
+ .hero{padding-top:10px}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -426,14 +423,14 @@ a.match{display:block;color:inherit}a.match:hover .vs{color:var(--lime)}html[dat
 <div class="actions"><span id="liveViewersPill"><span id="liveViewers">– watching now</span></span>
 <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode" aria-pressed="false">☀</button></div>
 </div><div class="leaguestrip"><div class="wrap leaguestripin" aria-label="Leagues and competitions"><span class="strip-label">Leagues</span><a href="../#league-matches-pl">Premier League</a><a href="../#league-matches-laliga">La Liga</a><a href="../#league-matches-bundesliga">Bundesliga</a><a href="../#league-matches-seriea">Serie A</a><a href="../#league-matches-ligue1">Ligue 1</a><span class="strip-label">Cups</span><a href="../#cup-matches-ucl">Champions League</a><a href="../#cup-matches-europa">Europa League</a><a href="../#cup-matches-facup">FA Cup</a><a href="../#cup-matches-copa">Copa del Rey</a><a class="strip-extra" href="../#transfers">Transfers</a><a class="strip-extra" href="../#international">International</a></div></div></header>
-<main class="articlewrap"><h1>Contact</h1><div class="body"><p>Spotted an error, or a story we should cover? Reach the team through our sister brand's Instagram, <a href="https://instagram.com/animebusters.in">@animebusters.in</a>, and mention FootyBusters.</p>
+<main class="articlewrap"><h1>Contact</h1><div class="body"><p>Spotted an error, or a story we should cover? Leave a comment on the article — the team reads them.</p>
 <p>Corrections are welcome and acted on: tell us the article and what is wrong, with a source if you have one.</p></div></main>
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
 <p>All football, one home — Europe's top five leagues, the Champions League, transfers and the international game. Sister site of <a href="https://animebusters.dpdns.org">AnimeBusters</a>.</p></div>
 <div><h4>Competitions</h4><a href="../#league-matches-pl">Premier League</a><a href="../#league-matches-laliga">La Liga</a><a href="../#league-matches-bundesliga">Bundesliga</a><a href="../#league-matches-seriea">Serie A</a><a href="../#league-matches-ligue1">Ligue 1</a><a href="../#cup-matches-ucl">Champions League</a><a href="../#cup-matches-europa">Europa League</a><a href="../#cup-matches-facup">FA Cup</a><a href="../#cup-matches-copa">Copa del Rey</a><a href="../#international">World Cup</a></div>
 <div><h4>Coverage</h4><a href="../#latest">Latest news</a><a href="../#transfers">Transfer centre</a><a href="../#league-matches">Matches &amp; fixtures</a><a href="../#opinionSection">Opinion &amp; debate</a></div>
-<div><h4>Site</h4><a href="../#newsletter">Newsletter</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy policy</a><a href="https://instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram</a></div>
+<div><h4>Site</h4><a href="../#newsletter">Newsletter</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy policy</a></div>
 </div><div class="copy"><span>© 2026 FootyBusters. Transfer reports are labelled; done deals only when official.</span><span>Made for fans, everywhere. ⚽</span></div>
 </div></footer>
 <script>(function(){var b=document.getElementById('themeBtn');function sync(){if(!b)return;var dark=document.documentElement.dataset.theme!=='light';b.textContent=dark?'☀':'☾';b.setAttribute('aria-pressed',dark?'false':'true');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}sync();
