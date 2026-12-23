@@ -455,6 +455,9 @@ html[data-theme=light] .livescore.is-live{color:#d61f2c}
 @media(prefers-reduced-motion:reduce){.livedot{animation:none}}
 #widget .livescore{font-size:12px;padding:4px 8px}
 @media(max-width:640px){.livescore{font-size:12px;padding:4px 8px}}
+/* mobile header hide-on-scroll-down / show-on-scroll-up 24 Dec 2026 (same as AnimeBusters; no visual redesign) */
+@media(max-width:760px){header{transition:transform .28s ease}header.mast-hidden{transform:translateY(-110%)}}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -474,6 +477,34 @@ html[data-theme=light] .livescore.is-live{color:#d61f2c}
 </div></footer>
 <script>(function(){var b=document.getElementById('themeBtn');function sync(){if(!b)return;var dark=document.documentElement.dataset.theme!=='light';b.textContent=dark?'☀':'☾';b.setAttribute('aria-pressed',dark?'false':'true');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}sync();
 if(b)b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('fb_theme',n);}catch(e){}sync();});})();</script>
+<script>/*FB-HEADER-HIDE-START*/
+(function(){
+ var header=document.querySelector('header');if(!header)return;
+ var mq=window.matchMedia('(max-width:760px)');
+ var lastY=Math.max(0,window.scrollY||0),ticking=false;
+ function heldOpen(){
+  if(document.querySelector('.overlay.open'))return true;
+  if(header.querySelector('[aria-expanded="true"]'))return true;
+  var a=document.activeElement;
+  if(a&&header.contains(a))return true;
+  if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;
+  return false;
+ }
+ function update(){
+  ticking=false;
+  var y=Math.max(0,window.scrollY||0);
+  if(!mq.matches||heldOpen()||y<=90){header.classList.remove('mast-hidden');lastY=y;return;}
+  var dy=y-lastY;
+  if(dy>6){header.classList.add('mast-hidden');lastY=y;}
+  else if(dy<-6){header.classList.remove('mast-hidden');lastY=y;}
+ }
+ window.addEventListener('scroll',function(){
+  if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+ },{passive:true});
+ header.addEventListener('focusin',function(){header.classList.remove('mast-hidden');});
+ if(mq.addEventListener)mq.addEventListener('change',function(){header.classList.remove('mast-hidden');lastY=Math.max(0,window.scrollY||0);});
+})();
+/*FB-HEADER-HIDE-END*/</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>(function(){try{
  var q=new URLSearchParams(location.search);
