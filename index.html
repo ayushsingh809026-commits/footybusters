@@ -292,6 +292,44 @@ img{max-width:100%}
  .foot{grid-template-columns:minmax(0,1fr)}
  .foot>div:first-child{grid-column:auto}
 }
+/* comments + likes (article pages) */
+.fb-comments{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.fb-comments h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;font-size:32px;margin:0 0 6px}
+.fb-like-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 20px}
+.fb-like-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:0 18px;min-height:44px;font-weight:800}
+.fb-like-btn[aria-pressed="true"]{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.fb-like-btn:disabled{opacity:.55;cursor:default}
+.fb-count{color:var(--mut);font-weight:700;font-size:14px}
+.fb-auth,.fb-comment-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 18px}
+.fb-auth h3,.fb-comment-form h3{margin:0 0 4px;font-size:17px}
+.fb-auth p,.fb-comment-form p{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 12px}
+.fb-field{margin:0 0 10px}
+.fb-field label{display:block;font-size:13px;font-weight:800;margin:0 0 5px}
+.fb-field input,.fb-field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 13px;font:inherit;font-size:16px}
+.fb-field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.fb-auth-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb-btn{background:var(--lime);color:var(--limeink);border:0;border-radius:99px;padding:0 20px;min-height:44px;font-weight:900}
+.fb-btn.secondary{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.fb-btn:disabled{opacity:.55;cursor:default}
+.fb-msg{font-size:14px;font-weight:700;margin:12px 0 0;min-height:20px;color:var(--mut)}
+.fb-signedin{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 18px;font-weight:700}
+.fb-signedin .fb-btn{margin-left:auto}
+.fb-comment-list{display:grid;gap:12px}
+.fb-comment{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.fb-comment-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.fb-comment-name{font-weight:900;overflow-wrap:anywhere}
+.fb-comment-time{color:var(--mut);font-size:12.5px;font-weight:700}
+.fb-comment-body{margin:7px 0 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-delete{margin-left:auto;background:none;border:0;color:var(--red);font-weight:800;font-size:13px;min-height:44px;padding:0 4px}
+.fb-empty,.fb-unavailable{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:20px;line-height:1.55}
+.fb-charcount{color:var(--mut);font-size:12.5px;font-weight:700;text-align:right;margin:-4px 0 10px}
+@media(max-width:640px){
+ .fb-comments h2{font-size:28px}
+ .fb-auth,.fb-comment-form{padding:16px}
+ .fb-auth-actions .fb-btn{flex:1}
+ .fb-signedin .fb-btn{margin-left:0}
+ .fb-like-btn{padding:0 16px}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
