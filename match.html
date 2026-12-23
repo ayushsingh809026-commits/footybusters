@@ -443,6 +443,18 @@ a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:v
  .split-side.multi .sidebody h3{font-size:22px}
 }
 
+/* ===== live scores via ESPN 24 Dec 2026 ===== */
+.livescore{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);white-space:nowrap}
+.livescore[hidden]{display:none}
+.livescore.is-live{border-color:color-mix(in srgb,var(--red) 55%,var(--line));color:var(--red)}
+html[data-theme=light] .livescore.is-live{color:#d61f2c}
+.livescore.is-ft{color:var(--mut)}
+.livedot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red);animation:fbpulse 1.2s ease-in-out infinite}
+@keyframes fbpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@media(prefers-reduced-motion:reduce){.livedot{animation:none}}
+#widget .livescore{font-size:12px;padding:4px 8px}
+@media(max-width:640px){.livescore{font-size:12px;padding:4px 8px}}
+
 
 .matchwrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
 .crumb{color:var(--mut);font-size:13px;margin:22px 0 12px;font-weight:600}.crumb a:hover{color:var(--lime)}
@@ -484,6 +496,22 @@ ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:8px 0;border-top
 .mempty{border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:14.5px;line-height:1.6}
 .mempty b{color:var(--ink)}.mnote{color:var(--mut);font-size:12.5px;margin-top:14px;line-height:1.65}
 .backlink{display:inline-flex;gap:8px;align-items:center;font-weight:800;color:var(--lime);margin-top:22px}html[data-theme=light] .backlink{color:#5d8a00}
+.mko .bigscore{display:block;font-size:clamp(38px,7vw,58px);font-weight:900;line-height:1;color:var(--ink)}
+.mko small.livestate{color:var(--red);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;letter-spacing:.06em}
+html[data-theme=light] .mko small.livestate{color:#d61f2c}
+#liveBox{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;text-align:left}
+#liveBox[hidden]{display:none}
+.scorercols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scorercols h3{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.scorercols ul{list-style:none;margin:0;padding:0}
+.scorercols li{padding:5px 0;font-size:15px;border-top:1px solid var(--line)}
+.scorercols li:first-child{border-top:0}
+.scorercols li b{color:var(--lime)}html[data-theme=light] .scorercols li b{color:#5d8a00}
+.scorercols .nogoal{color:var(--mut)}
+.scorers-away{text-align:right}
+.sctag{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 7px}
+.livenote{color:var(--mut);font-size:14px;margin:0;text-align:center}
+.livecredit{color:var(--mut);font-size:12px;margin:12px 0 0;text-align:center}
 @media(max-width:680px){.mgrid,.stories{grid-template-columns:1fr}.h2hrow{grid-template-columns:96px 1fr auto}.mteams{gap:8px}.matchwrap{padding:0 14px 48px}.msection{padding:18px 16px}.count div{min-width:64px}}
 </style></head><body>
 <header><div class="wrap nav">
@@ -540,9 +568,10 @@ if(!fixture){
   html+='<p class="crumb"><a href="'+backHref+'">Matches</a> › '+esc(comp.name)+' › '+esc(home)+' v '+esc(away)+'</p>';
   html+='<div class="mhero"><div class="mcomp">'+esc(comp.name)+(comp.round&&comp.round!=='Next round'?' · '+esc(comp.round):'')+'</div>'+
     '<div class="mteams"><div class="mteam">'+esc(home)+posTxt(hp)+'</div>'+
-    '<div class="mko">'+esc(timeTxt.replace(' GMT',''))+'<small>'+esc(dateTxt)+' · GMT</small></div>'+
+    '<div class="mko" id="mScore">'+esc(timeTxt.replace(' GMT',''))+'<small>'+esc(dateTxt)+' · GMT</small></div>'+
     '<div class="mteam">'+esc(away)+posTxt(ap)+'</div></div>'+
-    '<p class="mmeta">'+(entry&&entry.venue?esc(entry.venue)+' · ':'')+'Kick-off subject to change · Fixtures checked '+DATA.checked+'</p>'+
+    '<p class="mmeta">'+(entry&&entry.venue?esc(entry.venue)+' · ':'')+'Kick-off subject to change · Fixtures checked '+DATA.checked+' · Live scores via ESPN</p>'+
+    '<div id="liveBox" hidden aria-live="polite"></div>'+
     (ko?'<div class="count" aria-label="Countdown to kick-off"><div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Mins</span></div><div><b id="cs">–</b><span>Secs</span></div></div>'
        :'<p class="mmeta">Exact kick-off to be confirmed.</p>')+'</div>';
   html+='<div class="mtabs"><a href="#h2h">Past five meetings</a>'+(entry&&entry.form?'<a href="#form">Form</a>':'')+
@@ -605,6 +634,7 @@ if(!fixture){
   html+='</section>';
   html+='<a class="backlink" href="'+backHref+'">← Back to '+esc(comp.name)+' fixtures</a>';
   $('#matchMain').innerHTML=html;
+  window.__FB_MATCH={comp:compKey,home:home,away:away,date:dateTxt,time:timeTxt};
   if(ko){const tick=()=>{let d=Math.max(0,ko-Date.now());const s=Math.floor(d/1000);
     const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
     set('cd',Math.floor(s/86400));set('ch',String(Math.floor(s%86400/3600)).padStart(2,'0'));
@@ -619,6 +649,201 @@ syncThemeBtn();
 const tb=$('#themeBtn');if(tb)tb.addEventListener('click',()=>{
   const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=next;try{localStorage.setItem('fb_theme',next);}catch(e){}syncThemeBtn();});
+</script>
+<script>/*FB-LIVE-CORE-START*/
+/* Live scores/goals via ESPN public scoreboard API (same mechanism as the
+   old predictor site). Shared core: gen-match-page.js extracts this block
+   verbatim into match.html — edit it here in index.html only.
+   ?livedemo=YYYYMMDD forces that ESPN date + team-pair matching ignoring
+   date/window, for testing FT/live rendering on demand. */
+const FB_LIVE=(()=>{
+ const CODES={pl:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',
+  ucl:'uefa.champions',europa:'uefa.europa',conference:'uefa.europa.conf',facup:'eng.fa',
+  copa:'esp.copa_del_rey',coppa:'ita.coppa_italia',dfb:'ger.dfb_pokal',coupe:'fra.coupe_de_france'};
+ /* Alias keys/values are POST-normalisation (see normTeam). Covers every team
+    in LEAGUE_FIXTURES/CUP_FIXTURES vs ESPN displayNames, verified 24 Dec 2026
+    against ESPN's scheduled events for the exact fixture dates. When fixture
+    rounds refresh, add aliases for any new club whose ESPN name differs. */
+ const ALIASES={'man city':'manchester city','man united':'manchester united','man utd':'manchester united',
+  'newcastle united':'newcastle','tottenham hotspur':'tottenham','brighton and hove albion':'brighton',
+  'nottm forest':'nottingham forest','wolverhampton':'wolverhampton wanderers',
+  'atletico de madrid':'atletico madrid','internazionale':'inter','paris sg':'paris saint germain',
+  'psg':'paris saint germain','deportivo':'deportivo la coruna','deportivo alaves':'alaves',
+  'mainz 05':'mainz','cologne':'koln','paderborn 07':'paderborn','1 union berlin':'union berlin',
+  'hamburger':'hamburg','stade rennais':'rennes','feyenoord rotterdam':'feyenoord','lask linz':'lask',
+  'sparta prague':'sparta praha','bayonne':'aviron bayonnais','bayern munchen':'bayern munich',
+  'borussia m gladbach':'borussia monchengladbach','athletic bilbao':'athletic club',
+  'celta de vigo':'celta vigo','real betis balompie':'real betis','sporting clube de portugal':'sporting cp'};
+ const DROP=new Set(['fc','cf','afc','ac','as','aj','us','co','sc','sv']);
+ function normTeam(n){
+  const s=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  return s.split(' ').filter(t=>t&&!DROP.has(t)).map(t=>t==='st'?'saint':t).join(' ');
+ }
+ function canonTeam(n){const s=normTeam(n);return ALIASES[s]||s;}
+ const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+ function yearFor(month,now){const y=now.getUTCFullYear(),m=now.getUTCMonth();
+  return month<m-6?y+1:(month>m+6?y-1:y);}
+ /* "Sat 26 Dec" -> [that day]; "5–7 Jan" -> [5,6,7 Jan]. Each: {ymd, ms} (UTC). */
+ function fixtureDates(dateTxt,now){
+  now=now||new Date();const out=[];
+  const re=/(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/g;
+  let m;while((m=re.exec(String(dateTxt||'')))){
+   const mon=MONTHS[m[3]],y=yearFor(mon,now),a=parseInt(m[1],10),b=m[2]?parseInt(m[2],10):a;
+   for(let d=a;d<=b;d++){const ms=Date.UTC(y,mon,d);
+    out.push({ymd:new Date(ms).toISOString().slice(0,10).replace(/-/g,''),ms});}
+  }
+  return out;
+ }
+ function demoDate(){
+  try{const d=new URLSearchParams(location.search).get('livedemo');
+   return /^\d{8}$/.test(d||'')?d:null;}catch(e){return null;}
+ }
+ /* fetch: near/after kick-off (FT stays visible 3 days). poll: live window. */
+ function windowState(dateTxt,timeTxt,nowMs){
+  if(demoDate())return{fetch:true,poll:true,ko:0};
+  const dates=fixtureDates(dateTxt,new Date(nowMs||Date.now()));
+  if(!dates.length)return{fetch:false,poll:false,ko:0};
+  const tm=String(timeTxt||'').match(/(\d{1,2}):(\d{2})/);
+  const ko=dates[0].ms+(tm?(+tm[1])*3600e3+(+tm[2])*60e3:12*3600e3);
+  const end=dates[dates.length-1].ms+86400e3;
+  const now=nowMs||Date.now();
+  return{ko,end,
+   fetch:now>=ko-30*60e3&&now<=end+3*86400e3,
+   poll:now>=ko-15*60e3&&now<=(tm?ko+3.5*3600e3:end)};
+ }
+ function parseEvent(ev){
+  const comp=(ev.competitions||[])[0]||{};
+  const cs=comp.competitors||[];
+  const home=cs.find(c=>c.homeAway==='home'),away=cs.find(c=>c.homeAway==='away');
+  if(!home||!away)return null;
+  const t=(ev.status&&ev.status.type)||{},name=t.name||'',clock=(ev.status&&ev.status.displayClock)||'';
+  let state='pre',label='';
+  if(/POSTPONED|CANCELLED|CANCELED|ABANDONED/.test(name)){state='off';label=name.indexOf('POSTPONED')>-1?'Postponed':'Off';}
+  else if(t.state==='post'||/FULL_TIME|FINAL/.test(name)){state='ft';
+   label=name==='STATUS_FINAL_PEN'?'FT · pens':(name==='STATUS_FINAL_AET'?'AET':'FT');}
+  else if(name==='STATUS_HALFTIME'){state='ht';label='HT';}
+  else if(t.state==='in'){state='live';label=clock||'Live';}
+  const scorers=(comp.details||[]).filter(d=>d.scoringPlay&&!d.shootout).map(d=>({
+   side:d.team&&String(d.team.id)===String(home.team.id)?'home':'away',
+   name:((d.athletesInvolved||[])[0]||{}).displayName||'',
+   minute:(d.clock&&d.clock.displayValue)||'',
+   pen:!!d.penaltyKick,og:!!d.ownGoal})).filter(s=>s.name);
+  return{id:ev.id,date:ev.date,state,label,clock,
+   home:{name:home.team.displayName||'',score:home.score==null?'':String(home.score)},
+   away:{name:away.team.displayName||'',score:away.score==null?'':String(away.score)},
+   scorers};
+ }
+ /* Match by BOTH teams (either order — ESPN once listed Lorient v Les Ulis
+    reversed vs our fixture). Unmatched = null, row stays static. */
+ function matchEvent(events,home,away){
+  const h=canonTeam(home),a=canonTeam(away);
+  for(const ev of events||[]){
+   const eh=canonTeam(ev.home.name),ea=canonTeam(ev.away.name);
+   if(eh===h&&ea===a)return{ev,swapped:false};
+   if(eh===a&&ea===h)return{ev,swapped:true};
+  }
+  return null;
+ }
+ function orderedScore(ev,swapped){
+  return swapped?[ev.away.score,ev.home.score]:[ev.home.score,ev.away.score];
+ }
+ function chipInfo(ev,swapped){
+  if(!ev||ev.state==='pre')return null;
+  if(ev.state==='off')return{text:ev.label,cls:'is-ft',live:false,aria:'Match '+ev.label.toLowerCase()};
+  const s=orderedScore(ev,swapped);
+  if(s[0]===''||s[1]==='')return null;
+  const live=ev.state==='live'||ev.state==='ht';
+  return{text:s[0]+'–'+s[1]+' · '+ev.label,cls:live?'is-live':'is-ft',live,
+   aria:(live?'Live score ':'Full-time score ')+s[0]+' '+s[1]+', '+ev.label};
+ }
+ async function fetchEvents(comp,ymd){
+  const code=CODES[comp];if(!code)return[];
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+code+'/scoreboard?dates='+ymd);
+  if(!r.ok)throw new Error('ESPN '+r.status);
+  const j=await r.json();
+  return (j.events||[]).map(parseEvent).filter(Boolean);
+ }
+ return{CODES,ALIASES,normTeam,canonTeam,fixtureDates,demoDate,windowState,
+  parseEvent,matchEvent,orderedScore,chipInfo,fetchEvents};
+})();
+/*FB-LIVE-CORE-END*/
+/* Match-page live glue: score header + goalscorers for this fixture.
+   Polls ESPN every 30s in the live window; pauses when tab hidden;
+   before kick-off the countdown stays; any failure leaves the page static. */
+(()=>{
+ const M=window.__FB_MATCH;if(!M)return;
+ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ let state='pre',busy=false;
+ function scorerLine(s){
+  return '<li>'+esc(s.name)+' <b>'+esc(s.minute)+'</b>'
+   +(s.pen?' <span class="sctag">pen</span>':'')
+   +(s.og?' <span class="sctag">OG</span>':'')+'</li>';
+ }
+ function render(m){
+  const ev=m.ev;state=ev.state;
+  if(ev.state==='pre')return;
+  const scoreEl=document.getElementById('mScore');
+  const box=document.getElementById('liveBox');
+  if(!scoreEl||!box)return;
+  if(ev.state==='off'){
+   scoreEl.innerHTML='<span class="bigscore">'+esc(ev.label)+'</span>'
+    +'<small>'+esc(M.date)+' · GMT</small>';
+   box.hidden=true;return;
+  }
+  const s=FB_LIVE.orderedScore(ev,m.swapped);
+  if(s[0]===''||s[1]==='')return;
+  const live=ev.state==='live'||ev.state==='ht';
+  scoreEl.innerHTML='<span class="bigscore">'+esc(s[0])+'–'+esc(s[1])+'</span>'
+   +'<small class="'+(live?'livestate':'')+'">'
+   +(live?'<span class="livedot" aria-hidden="true"></span>':'')
+   +esc(ev.state==='live'?ev.label+' · LIVE':ev.label)+'</small>';
+  const count=document.querySelector('.count');
+  if(count)count.style.display='none';
+  const homeSide=m.swapped?'away':'home',awaySide=m.swapped?'home':'away';
+  const hs=ev.scorers.filter(x=>x.side===homeSide);
+  const as=ev.scorers.filter(x=>x.side===awaySide);
+  const goals=(parseInt(s[0],10)||0)+(parseInt(s[1],10)||0);
+  let inner='';
+  if(hs.length||as.length){
+   inner='<div class="scorercols"><div><h3>'+esc(M.home)+'</h3><ul>'
+    +(hs.length?hs.map(scorerLine).join(''):'<li class="nogoal">No goals</li>')
+    +'</ul></div><div class="scorers-away"><h3>'+esc(M.away)+'</h3><ul>'
+    +(as.length?as.map(scorerLine).join(''):'<li class="nogoal">No goals</li>')
+    +'</ul></div></div>';
+  }else if(goals>0){
+   inner='<p class="livenote">Goalscorers are not in the live feed yet — score above is live.</p>';
+  }else{
+   inner='<p class="livenote">'+(live?'No goals yet.':'No goals — goalless draw.')+'</p>';
+  }
+  inner+='<p class="livecredit">Live scores via ESPN'
+   +(live?' · updates every 30 seconds':'')+'</p>';
+  if(box.innerHTML!==inner)box.innerHTML=inner;
+  box.hidden=false;
+ }
+ async function scan(){
+  if(busy||document.hidden)return;
+  if(!FB_LIVE.windowState(M.date,M.time).fetch)return;
+  busy=true;
+  try{
+   const dates=FB_LIVE.demoDate()?[FB_LIVE.demoDate()]
+    :FB_LIVE.fixtureDates(M.date).map(x=>x.ymd);
+   for(const ymd of dates){
+    const events=await FB_LIVE.fetchEvents(M.comp,ymd);
+    const m=FB_LIVE.matchEvent(events,M.home,M.away);
+    if(m){render(m);break;}
+   }
+  }catch(e){/* silent: static kick-off/countdown stays */}
+  busy=false;
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scan();});
+ setInterval(()=>{
+  if(document.hidden||state==='ft'||state==='off')return;
+  if(FB_LIVE.demoDate()||FB_LIVE.windowState(M.date,M.time).poll)scan();
+ },30000);
+ scan();
+})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>(function(){try{

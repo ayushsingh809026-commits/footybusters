@@ -442,6 +442,18 @@ a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:v
  .split-side.multi .sidebody{padding:16px}
  .split-side.multi .sidebody h3{font-size:22px}
 }
+
+/* ===== live scores via ESPN 24 Dec 2026 ===== */
+.livescore{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);white-space:nowrap}
+.livescore[hidden]{display:none}
+.livescore.is-live{border-color:color-mix(in srgb,var(--red) 55%,var(--line));color:var(--red)}
+html[data-theme=light] .livescore.is-live{color:#d61f2c}
+.livescore.is-ft{color:var(--mut)}
+.livedot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red);animation:fbpulse 1.2s ease-in-out infinite}
+@keyframes fbpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@media(prefers-reduced-motion:reduce){.livedot{animation:none}}
+#widget .livescore{font-size:12px;padding:4px 8px}
+@media(max-width:640px){.livescore{font-size:12px;padding:4px 8px}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -581,26 +593,26 @@ let curLeague='pl',curWidget='table',curGroup='leagues',curCup='ucl',revealIO=nu
 function syncPressed(sel,attr,val){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x.dataset[attr]===val?'true':'false'));}
 function renderWidget(){const L=LEAGUES[curLeague];syncPressed('[data-league]','league',curLeague);syncPressed('[data-widget]','widget',curWidget);
  if(curWidget==='table'){$('#widget').innerHTML=L.table.map(r=>`<div class="row"><span class="pos${r[0]<=4?' ucl':''}">${r[0]}</span><span class="crest">${r[1].slice(0,2).toUpperCase()}</span><span class="clubname">${r[1]}<small style="display:block;color:var(--mut)">P${r[2]} \u00b7 GD ${r[3]>0?'+':''}${r[3]}</small></span><b>${r[4]} pts</b></div>`).join('');}
- else if(curWidget==='fixtures'){$('#widget').innerHTML=(LEAGUE_FIXTURES[curLeague]||[]).slice(0,6).map(f=>`<a class="row fixture-row" href="${matchUrl(curLeague,f)}"><span class="fixture-when">${f[0]}<br>${f[1]}</span><span class="fixture-teams">${f[2]} v ${f[3]}</span><span class="fixture-chev" aria-hidden="true">›</span></a>`).join('');}
+ else if(curWidget==='fixtures'){$('#widget').innerHTML=(LEAGUE_FIXTURES[curLeague]||[]).slice(0,6).map(f=>`<a class="row fixture-row" href="${matchUrl(curLeague,f)}" data-live-comp="${curLeague}" data-live-date="${esc(f[0])}" data-live-time="${esc(f[1])}" data-live-home="${esc(f[2])}" data-live-away="${esc(f[3])}"><span class="fixture-when">${f[0]}<br>${f[1]}</span><span class="fixture-teams">${f[2]} v ${f[3]}</span><span class="livescore" hidden></span><span class="fixture-chev" aria-hidden="true">›</span></a>`).join('');}
  else{$('#widget').innerHTML=L.scorers.map((r,i)=>`<div class="row"><span class="pos">${i+1}</span><span class="clubname">${r[0]}<small style="display:block;color:var(--mut)">${r[1]}</small></span><b>${r[2]} goals</b></div>`).join('');}
- $('#widgetNote').textContent=curWidget==='fixtures'?L.name+' next scheduled matches, checked 24 Dec 2026. Kick-offs GMT, subject to change.':L.note;}
+ $('#widgetNote').textContent=curWidget==='fixtures'?L.name+' next scheduled matches, checked 24 Dec 2026. Kick-offs GMT, subject to change. Live scores via ESPN when matches are on.':L.note;}
 renderWidget();renderMatchPanel();
 document.querySelectorAll('[data-widget]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-widget]').forEach(x=>x.classList.toggle('on',x===b));curWidget=b.dataset.widget;renderWidget();}));
 function fixtureRows(list,comp){let lastDay='';return list.map(f=>{const head=f[0]!==lastDay?`<div class="matchday">${f[0]}</div>`:'';lastDay=f[0];
-  return head+`<a class="fixtureline" href="${matchUrl(comp,f)}" aria-label="${f[2]} v ${f[3]} — past five meetings and related stories"><span class="when">${f[1]}</span><span class="teams">${f[2]} <span>v</span> ${f[3]}</span><span class="fixture-chev" aria-hidden="true">›</span></a>`;}).join('');}
+  return head+`<a class="fixtureline" href="${matchUrl(comp,f)}" data-live-comp="${comp}" data-live-date="${esc(f[0])}" data-live-time="${esc(f[1])}" data-live-home="${esc(f[2])}" data-live-away="${esc(f[3])}" aria-label="${f[2]} v ${f[3]} — past five meetings and related stories"><span class="when">${f[1]}</span><span class="teams">${f[2]} <span>v</span> ${f[3]}</span><span class="livescore" hidden></span><span class="fixture-chev" aria-hidden="true">›</span></a>`;}).join('');}
 function renderMatchPanel(){
  document.querySelectorAll('[data-match-group]').forEach(x=>x.classList.toggle('on',x.dataset.matchGroup===curGroup));syncPressed('[data-match-group]','matchGroup',curGroup);syncPressed('[data-match-league]','matchLeague',curLeague);syncPressed('[data-match-cup]','matchCup',curCup);
  $('#leagueMatchTabs').hidden=curGroup!=='leagues';$('#cupMatchTabs').hidden=curGroup!=='cups';
  if(curGroup==='cups'){const C=CUP_FIXTURES[curCup];
   $('#matchPanel').innerHTML=C.fixtures.length?fixtureRows(C.fixtures,curCup):`<div class="cupempty">${C.empty||''}</div>`;
-  $('#matchNote').textContent=C.name+' — '+C.round+'. '+(C.note?C.note+' ':'')+'Checked 24 Dec 2026. Kick-off times GMT and subject to change.';
+  $('#matchNote').textContent=C.name+' — '+C.round+'. '+(C.note?C.note+' ':'')+'Checked 24 Dec 2026. Kick-off times GMT and subject to change. Live scores via ESPN when matches are on.';
   document.querySelectorAll('[data-match-cup]').forEach(x=>x.classList.toggle('on',x.dataset.matchCup===curCup));
   document.querySelectorAll('[data-cup-link]').forEach(x=>x.classList.toggle('on',x.dataset.cupLink===curCup));
   document.querySelectorAll('[data-league-link]').forEach(x=>x.classList.remove('on'));
   return;}
  const list=LEAGUE_FIXTURES[curLeague]||[];
  $('#matchPanel').innerHTML=fixtureRows(list,curLeague);
- $('#matchNote').textContent=LEAGUE_KEYS[curLeague]+' — full next round shown ('+list.length+' matches), checked 24 Dec 2026. Kick-off times GMT and subject to change.';
+ $('#matchNote').textContent=LEAGUE_KEYS[curLeague]+' — full next round shown ('+list.length+' matches), checked 24 Dec 2026. Kick-off times GMT and subject to change. Live scores via ESPN when matches are on.';
  document.querySelectorAll('[data-match-league]').forEach(x=>x.classList.toggle('on',x.dataset.matchLeague===curLeague));
  document.querySelectorAll('[data-cup-link]').forEach(x=>x.classList.remove('on'));}
 function revealStripItem(el,instant){if(!el)return;const strip=el.closest('.leaguestripin');if(!strip)return;const sr=strip.getBoundingClientRect(),er=el.getBoundingClientRect();const target=Math.max(0,strip.scrollLeft+(er.left-sr.left)-(strip.clientWidth-el.offsetWidth)/2);try{strip.scrollTo({left:target,behavior:instant?'auto':'smooth'});}catch(e){strip.scrollLeft=target;}}
@@ -667,6 +679,188 @@ function observeReveals(){if(!('IntersectionObserver' in window)){document.query
  if(!revealIO)revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);}}),{threshold:.08});
  document.querySelectorAll('.reveal:not(.in)').forEach(el=>revealIO.observe(el));}
 renderGrid();observeReveals();
+</script>
+<script>
+/*FB-LIVE-CORE-START*/
+/* Live scores/goals via ESPN public scoreboard API (same mechanism as the
+   old predictor site). Shared core: gen-match-page.js extracts this block
+   verbatim into match.html — edit it here in index.html only.
+   ?livedemo=YYYYMMDD forces that ESPN date + team-pair matching ignoring
+   date/window, for testing FT/live rendering on demand. */
+const FB_LIVE=(()=>{
+ const CODES={pl:'eng.1',laliga:'esp.1',bundesliga:'ger.1',seriea:'ita.1',ligue1:'fra.1',
+  ucl:'uefa.champions',europa:'uefa.europa',conference:'uefa.europa.conf',facup:'eng.fa',
+  copa:'esp.copa_del_rey',coppa:'ita.coppa_italia',dfb:'ger.dfb_pokal',coupe:'fra.coupe_de_france'};
+ /* Alias keys/values are POST-normalisation (see normTeam). Covers every team
+    in LEAGUE_FIXTURES/CUP_FIXTURES vs ESPN displayNames, verified 24 Dec 2026
+    against ESPN's scheduled events for the exact fixture dates. When fixture
+    rounds refresh, add aliases for any new club whose ESPN name differs. */
+ const ALIASES={'man city':'manchester city','man united':'manchester united','man utd':'manchester united',
+  'newcastle united':'newcastle','tottenham hotspur':'tottenham','brighton and hove albion':'brighton',
+  'nottm forest':'nottingham forest','wolverhampton':'wolverhampton wanderers',
+  'atletico de madrid':'atletico madrid','internazionale':'inter','paris sg':'paris saint germain',
+  'psg':'paris saint germain','deportivo':'deportivo la coruna','deportivo alaves':'alaves',
+  'mainz 05':'mainz','cologne':'koln','paderborn 07':'paderborn','1 union berlin':'union berlin',
+  'hamburger':'hamburg','stade rennais':'rennes','feyenoord rotterdam':'feyenoord','lask linz':'lask',
+  'sparta prague':'sparta praha','bayonne':'aviron bayonnais','bayern munchen':'bayern munich',
+  'borussia m gladbach':'borussia monchengladbach','athletic bilbao':'athletic club',
+  'celta de vigo':'celta vigo','real betis balompie':'real betis','sporting clube de portugal':'sporting cp'};
+ const DROP=new Set(['fc','cf','afc','ac','as','aj','us','co','sc','sv']);
+ function normTeam(n){
+  const s=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  return s.split(' ').filter(t=>t&&!DROP.has(t)).map(t=>t==='st'?'saint':t).join(' ');
+ }
+ function canonTeam(n){const s=normTeam(n);return ALIASES[s]||s;}
+ const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+ function yearFor(month,now){const y=now.getUTCFullYear(),m=now.getUTCMonth();
+  return month<m-6?y+1:(month>m+6?y-1:y);}
+ /* "Sat 26 Dec" -> [that day]; "5–7 Jan" -> [5,6,7 Jan]. Each: {ymd, ms} (UTC). */
+ function fixtureDates(dateTxt,now){
+  now=now||new Date();const out=[];
+  const re=/(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/g;
+  let m;while((m=re.exec(String(dateTxt||'')))){
+   const mon=MONTHS[m[3]],y=yearFor(mon,now),a=parseInt(m[1],10),b=m[2]?parseInt(m[2],10):a;
+   for(let d=a;d<=b;d++){const ms=Date.UTC(y,mon,d);
+    out.push({ymd:new Date(ms).toISOString().slice(0,10).replace(/-/g,''),ms});}
+  }
+  return out;
+ }
+ function demoDate(){
+  try{const d=new URLSearchParams(location.search).get('livedemo');
+   return /^\d{8}$/.test(d||'')?d:null;}catch(e){return null;}
+ }
+ /* fetch: near/after kick-off (FT stays visible 3 days). poll: live window. */
+ function windowState(dateTxt,timeTxt,nowMs){
+  if(demoDate())return{fetch:true,poll:true,ko:0};
+  const dates=fixtureDates(dateTxt,new Date(nowMs||Date.now()));
+  if(!dates.length)return{fetch:false,poll:false,ko:0};
+  const tm=String(timeTxt||'').match(/(\d{1,2}):(\d{2})/);
+  const ko=dates[0].ms+(tm?(+tm[1])*3600e3+(+tm[2])*60e3:12*3600e3);
+  const end=dates[dates.length-1].ms+86400e3;
+  const now=nowMs||Date.now();
+  return{ko,end,
+   fetch:now>=ko-30*60e3&&now<=end+3*86400e3,
+   poll:now>=ko-15*60e3&&now<=(tm?ko+3.5*3600e3:end)};
+ }
+ function parseEvent(ev){
+  const comp=(ev.competitions||[])[0]||{};
+  const cs=comp.competitors||[];
+  const home=cs.find(c=>c.homeAway==='home'),away=cs.find(c=>c.homeAway==='away');
+  if(!home||!away)return null;
+  const t=(ev.status&&ev.status.type)||{},name=t.name||'',clock=(ev.status&&ev.status.displayClock)||'';
+  let state='pre',label='';
+  if(/POSTPONED|CANCELLED|CANCELED|ABANDONED/.test(name)){state='off';label=name.indexOf('POSTPONED')>-1?'Postponed':'Off';}
+  else if(t.state==='post'||/FULL_TIME|FINAL/.test(name)){state='ft';
+   label=name==='STATUS_FINAL_PEN'?'FT · pens':(name==='STATUS_FINAL_AET'?'AET':'FT');}
+  else if(name==='STATUS_HALFTIME'){state='ht';label='HT';}
+  else if(t.state==='in'){state='live';label=clock||'Live';}
+  const scorers=(comp.details||[]).filter(d=>d.scoringPlay&&!d.shootout).map(d=>({
+   side:d.team&&String(d.team.id)===String(home.team.id)?'home':'away',
+   name:((d.athletesInvolved||[])[0]||{}).displayName||'',
+   minute:(d.clock&&d.clock.displayValue)||'',
+   pen:!!d.penaltyKick,og:!!d.ownGoal})).filter(s=>s.name);
+  return{id:ev.id,date:ev.date,state,label,clock,
+   home:{name:home.team.displayName||'',score:home.score==null?'':String(home.score)},
+   away:{name:away.team.displayName||'',score:away.score==null?'':String(away.score)},
+   scorers};
+ }
+ /* Match by BOTH teams (either order — ESPN once listed Lorient v Les Ulis
+    reversed vs our fixture). Unmatched = null, row stays static. */
+ function matchEvent(events,home,away){
+  const h=canonTeam(home),a=canonTeam(away);
+  for(const ev of events||[]){
+   const eh=canonTeam(ev.home.name),ea=canonTeam(ev.away.name);
+   if(eh===h&&ea===a)return{ev,swapped:false};
+   if(eh===a&&ea===h)return{ev,swapped:true};
+  }
+  return null;
+ }
+ function orderedScore(ev,swapped){
+  return swapped?[ev.away.score,ev.home.score]:[ev.home.score,ev.away.score];
+ }
+ function chipInfo(ev,swapped){
+  if(!ev||ev.state==='pre')return null;
+  if(ev.state==='off')return{text:ev.label,cls:'is-ft',live:false,aria:'Match '+ev.label.toLowerCase()};
+  const s=orderedScore(ev,swapped);
+  if(s[0]===''||s[1]==='')return null;
+  const live=ev.state==='live'||ev.state==='ht';
+  return{text:s[0]+'–'+s[1]+' · '+ev.label,cls:live?'is-live':'is-ft',live,
+   aria:(live?'Live score ':'Full-time score ')+s[0]+' '+s[1]+', '+ev.label};
+ }
+ async function fetchEvents(comp,ymd){
+  const code=CODES[comp];if(!code)return[];
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+code+'/scoreboard?dates='+ymd);
+  if(!r.ok)throw new Error('ESPN '+r.status);
+  const j=await r.json();
+  return (j.events||[]).map(parseEvent).filter(Boolean);
+ }
+ return{CODES,ALIASES,normTeam,canonTeam,fixtureDates,demoDate,windowState,
+  parseEvent,matchEvent,orderedScore,chipInfo,fetchEvents};
+})();
+/*FB-LIVE-CORE-END*/
+/* Homepage live-score glue: Matches panel + Top-five widget fixture rows.
+   Polls ESPN every 30s only while a displayed fixture is in its live window;
+   pauses when the tab is hidden; any failure leaves static kick-offs. */
+(()=>{
+ const cache=new Map();
+ const rows=()=>[...document.querySelectorAll('[data-live-comp]')];
+ function apply(row,events){
+  const m=FB_LIVE.matchEvent(events,row.dataset.liveHome,row.dataset.liveAway);
+  if(!m)return;
+  row._fbState=m.ev.state;
+  const chip=row.querySelector('.livescore');if(!chip)return;
+  const info=FB_LIVE.chipInfo(m.ev,m.swapped);
+  if(!info){chip.hidden=true;return;}
+  chip.className='livescore '+info.cls;chip.hidden=false;
+  chip.textContent='';
+  if(info.live){const dot=document.createElement('span');dot.className='livedot';
+   dot.setAttribute('aria-hidden','true');chip.appendChild(dot);}
+  chip.appendChild(document.createTextNode(info.text));
+  chip.setAttribute('aria-label',info.aria);
+ }
+ async function scan(){
+  if(document.hidden)return;
+  const groups=new Map();
+  for(const row of rows()){
+   const d=row.dataset;
+   if(!FB_LIVE.windowState(d.liveDate,d.liveTime).fetch)continue;
+   const dates=FB_LIVE.demoDate()?[FB_LIVE.demoDate()]
+    :FB_LIVE.fixtureDates(d.liveDate).map(x=>x.ymd);
+   for(const ymd of dates){
+    const key=d.liveComp+'|'+ymd;
+    if(!groups.has(key))groups.set(key,{comp:d.liveComp,ymd,rows:[]});
+    groups.get(key).rows.push(row);
+   }
+  }
+  await Promise.all([...groups.values()].map(async g=>{
+   const key=g.comp+'|'+g.ymd,c=cache.get(key);
+   let events;
+   if(c&&Date.now()-c.ts<25000)events=c.events;
+   else{
+    try{events=await FB_LIVE.fetchEvents(g.comp,g.ymd);}
+    catch(e){return;} /* silent fallback: static kick-off stays */
+    cache.set(key,{ts:Date.now(),events});
+   }
+   g.rows.forEach(r=>apply(r,events));
+  }));
+ }
+ let debounce=null;
+ const queue=()=>{clearTimeout(debounce);debounce=setTimeout(scan,60);};
+ ['matchPanel','widget'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el&&'MutationObserver' in window)
+   new MutationObserver(queue).observe(el,{childList:true});
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scan();});
+ setInterval(()=>{
+  if(document.hidden)return;
+  const active=FB_LIVE.demoDate()||rows().some(r=>
+   r._fbState!=='ft'&&FB_LIVE.windowState(r.dataset.liveDate,r.dataset.liveTime).poll);
+  if(active)scan();
+ },30000);
+ scan();
+})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>(function(){try{
