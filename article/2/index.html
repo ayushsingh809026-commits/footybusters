@@ -416,6 +416,33 @@ a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:v
  .ticker{padding-top:8px;font-size:12px;gap:8px}
  .hero{padding-top:10px}
 }
+
+/* ===== section side panels fill height 24 Dec 2026 ===== */
+.split{align-items:stretch}
+.split-side{display:grid;grid-auto-rows:1fr;gap:14px;min-height:0;min-width:0}
+.sidecard{position:relative;border-radius:24px;overflow:hidden;min-height:0;background:var(--card);cursor:pointer}
+.sidecard img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sidecard:hover img{transform:scale(1.05)}
+.sidecard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 22%,rgba(0,0,0,.9));pointer-events:none}
+.sidecard .cardlink{position:absolute;inset:0;display:block;cursor:pointer}
+.sidecard .cardlink:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:inherit}
+.sidebody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px;color:#fff}
+.sidebody h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:32px;text-transform:uppercase;line-height:.98;margin:11px 0 8px;overflow-wrap:break-word}
+.sidebody .meta{margin:0;color:#c3ccd6}
+.split-side.multi .sidebody{padding:20px}
+.split-side.multi .sidebody h3{font-size:25px;margin:9px 0 6px}
+@media(max-width:1020px){
+ .sidecard{aspect-ratio:16/10;min-height:240px}
+ .split-side.multi .sidecard{aspect-ratio:16/9;min-height:200px}
+}
+@media(max-width:640px){
+ .sidecard{border-radius:20px;aspect-ratio:16/11;min-height:230px}
+ .split-side.multi .sidecard{min-height:190px}
+ .sidebody{padding:18px}
+ .sidebody h3{font-size:27px}
+ .split-side.multi .sidebody{padding:16px}
+ .split-side.multi .sidebody h3{font-size:22px}
+}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="../../"><span class="mark">FB</span><span><b>Footy<span>Busters</span></b><small>All football. All day.</small></span></a>
@@ -442,7 +469,7 @@ a.fixtureline{cursor:pointer;border-radius:10px}a.fixtureline:hover{background:v
 <a class="sharebtn" href="https://wa.me/?text=Alysson's%20Double%20at%20Chelsea%20Fires%20Aston%20Villa%20Into%20the%20Top%20Seven%20%E2%80%94%20https%3A%2F%2Ffootybusters.dpdns.org%2Farticle%2F2%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
 <button class="sharebtn" id="copyBtn">Copy link</button></p>
 <p style="color:var(--mut);font-size:13px">Main source: <a href="https://eplnews.com/premier-league-table/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Premier League table round-up, 22 Dec 2026</a></p>
-<section class="related" aria-label="Related stories"><h2>Related stories</h2><div class="list"><a class="row" href="../../article/6/"><img src="../../images/boxing-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Boxing Day Is Back: Seven Premier League Games, Newcastle v Man City to Finish</b><small style="color:var(--mut)">24 December 2026 · 2 min read</small></span></a><a class="row" href="../../article/5/"><img src="../../images/arsenal-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Arsenal Six Clear at Christmas as Hincapie Signs Until 2032</b><small style="color:var(--mut)">23 December 2026 · 2 min read</small></span></a><a class="row" href="../../article/7/"><img src="../../images/nassr-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">International</span><b style="display:block;margin-top:5px">Ronaldo's 992nd Goal Wins the Saudi Super Cup as Al-Nassr Beat Al Ahli 3-1</b><small style="color:var(--mut)">24 December 2026 · 4 min read</small></span></a></div></section>
+<section class="related" aria-label="Related stories"><h2>Related stories</h2><div class="list"><a class="row" href="../../article/9/"><img src="../../images/saka-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Saka Is Close: Arteta Says Arsenal Star Could Train This Week</b><small style="color:var(--mut)">24 December 2026 · 2 min read</small></span></a><a class="row" href="../../article/6/"><img src="../../images/boxing-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Boxing Day Is Back: Seven Premier League Games, Newcastle v Man City to Finish</b><small style="color:var(--mut)">24 December 2026 · 2 min read</small></span></a><a class="row" href="../../article/5/"><img src="../../images/arsenal-hero.jpg" alt="" style="width:84px;height:60px;border-radius:10px;flex:none" loading="lazy"><span style="flex:1;min-width:0"><span class="kicker">Premier League</span><b style="display:block;margin-top:5px">Arsenal Six Clear at Christmas as Hincapie Signs Until 2032</b><small style="color:var(--mut)">23 December 2026 · 2 min read</small></span></a></div></section>
 <section class="fb-comments" id="fbComments" aria-label="Comments">
 <h2>Comments</h2>
 <div class="fb-like-row">
