@@ -86,6 +86,7 @@ tr:last-child td{border-bottom:0}
   <span class="sp"></span>
   <span id="whoami" class="note"></span>
   <button class="btn ghost small hidden" id="refreshBtn" type="button">Refresh</button>
+  <button class="btn ghost small hidden" id="changePwBtn" type="button">Change password</button>
   <button class="btn ghost small hidden" id="signOutBtn" type="button">Sign out</button>
 </header>
 
@@ -97,7 +98,22 @@ tr:last-child td{border-bottom:0}
       <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
       <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
       <button class="btn" id="loginBtn" type="submit" style="width:100%">Sign in</button>
+      <p style="text-align:center;margin:14px 0 0"><button class="btn ghost small" id="forgotBtn" type="button">Forgot password?</button></p>
       <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="login hidden" id="resetBox">
+  <div class="card">
+    <h2 id="resetTitle">Set a new password</h2>
+    <p class="sub">This changes the password for FootyBusters admin, AnimeBusters admin and your comments account — it is one account.</p>
+    <form id="resetForm">
+      <div class="field"><label for="newPassword">New password (at least 8 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="confirmPassword">Type it again</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn" id="resetBtn" type="submit" style="width:100%">Save new password</button>
+      <p style="text-align:center;margin:14px 0 0"><button class="btn ghost small" id="resetCancel" type="button">Cancel</button></p>
+      <p class="msg" id="resetMsg" role="status"></p>
     </form>
   </div>
 </section>
@@ -438,19 +454,34 @@ setInterval(function(){
   if(!$('dash').classList.contains('hidden')&&!document.hidden)loadViews();
 },60000);
 
-function showDash(user){
+var recoveryMode=/type=recovery/.test(location.hash||'');
+function showReset(title){
   $('loginBox').classList.add('hidden');
+  $('dash').classList.add('hidden');
+  $('resetBox').classList.remove('hidden');
+  if(title)$('resetTitle').textContent=title;
+  $('resetMsg').textContent='';$('resetMsg').className='msg';
+  setTimeout(function(){$('newPassword').focus();},50);
+}
+function showDash(user){
+  if(recoveryMode){showReset('Set a new password');return;}
+  $('loginBox').classList.add('hidden');
+  $('resetBox').classList.add('hidden');
   $('dash').classList.remove('hidden');
   $('refreshBtn').classList.remove('hidden');
+  $('changePwBtn').classList.remove('hidden');
   $('signOutBtn').classList.remove('hidden');
   $('whoami').textContent=user.email||'';
   startPresence();
   loadAll();
 }
 function showLogin(msg,isErr){
+  if(recoveryMode){showReset('Set a new password');return;}
   $('dash').classList.add('hidden');
+  $('resetBox').classList.add('hidden');
   $('loginBox').classList.remove('hidden');
   $('refreshBtn').classList.add('hidden');
+  $('changePwBtn').classList.add('hidden');
   $('signOutBtn').classList.add('hidden');
   $('whoami').textContent='';
   var m=$('loginMsg');m.textContent=msg||'';m.className='msg'+(isErr?' err':'');
@@ -479,10 +510,51 @@ $('loginForm').addEventListener('submit',function(ev){
 $('signOutBtn').addEventListener('click',function(){
   sb.auth.signOut().then(function(){showLogin('Signed out.');});
 });
+$('forgotBtn').addEventListener('click',function(){
+  var email=$('email').value.trim();
+  if(!email){showLogin('Type your email above first, then tap Forgot password.',true);$('email').focus();return;}
+  var btn=$('forgotBtn');btn.disabled=true;
+  showLogin('Sending reset email…');
+  sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname})
+    .then(function(r){
+      btn.disabled=false;
+      if(r.error){showLogin('Could not send reset email: '+r.error.message,true);return;}
+      showLogin('Reset email sent to '+email+'. Open the link in it to set a new password. It can take a few minutes; check spam. Only 2 such emails per hour, so do not tap again yet.');
+    })
+    .catch(function(){btn.disabled=false;showLogin('Could not send reset email. Check your connection and try again.',true);});
+});
+$('changePwBtn').addEventListener('click',function(){showReset('Change password');});
+$('resetCancel').addEventListener('click',function(){
+  recoveryMode=false;
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  sb.auth.getSession().then(function(r){
+    var u=r.data&&r.data.session?r.data.session.user:null;
+    if(u&&isOwnerUser(u))showDash(u);else showLogin('');
+  });
+});
+$('resetForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var p1=$('newPassword').value,p2=$('confirmPassword').value,m=$('resetMsg');
+  function fail(t){m.textContent=t;m.className='msg err';}
+  if(p1.length<8){fail('Password must be at least 8 characters.');return;}
+  if(p1!==p2){fail('Both passwords do not match. Type them again.');return;}
+  var btn=$('resetBtn');btn.disabled=true;m.textContent='Saving…';m.className='msg';
+  sb.auth.updateUser({password:p1}).then(function(r){
+    btn.disabled=false;
+    if(r.error){fail('Could not save: '+r.error.message);return;}
+    recoveryMode=false;
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+    $('newPassword').value='';$('confirmPassword').value='';
+    var u=r.data&&r.data.user;
+    if(u&&isOwnerUser(u)){showDash(u);alert('Password changed. Use the new password next time you sign in.');}
+    else showLogin('Password changed. Sign in with your new password.');
+  }).catch(function(){btn.disabled=false;fail('Could not save. Check your connection and try again.');});
+});
 sb.auth.getSession().then(function(r){
   handleUser(r.data&&r.data.session?r.data.session.user:null);
 });
 sb.auth.onAuthStateChange(function(_ev,session){
+  if(_ev==='PASSWORD_RECOVERY'){recoveryMode=true;showReset('Set a new password');return;}
   if(session&&session.user&&isOwnerUser(session.user)&&$('dash').classList.contains('hidden'))showDash(session.user);
   if(!session&&!$('dash').classList.contains('hidden'))showLogin('');
 });
