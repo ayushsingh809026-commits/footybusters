@@ -379,9 +379,9 @@ section[id],#leagues,#league-matches,#fixtures{scroll-margin-top:158px}
 .feature .featurebody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:28px;color:#fff}
 .deal .cardlink,.op .cardlink{display:block;height:100%}
 .ticker .track{overflow:hidden;flex:1;min-width:0}
-.ticker-inner{display:flex;width:max-content;animation:tick 62s linear infinite}
+.ticker-inner{display:flex;width:max-content;animation:tick 150s linear infinite}
 .ticker .ticker-copy{display:block;flex:none;white-space:nowrap;padding-right:56px;animation:none}
-.ticker:hover .ticker-inner{animation-play-state:paused}
+.ticker:hover .ticker-inner,.ticker:active .ticker-inner{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(max-width:640px){.minicard .minibody{padding:16px}.feature .featurebody{padding:20px}}
 
@@ -578,7 +578,7 @@ const lead=sorted[0],side=sorted.slice(1,4);
 $('#hero').innerHTML=`<article class="lead reveal"><a class="cardlink" href="article/${lead.id}/"><img fetchpriority="high" src="${lead.img}" alt="${esc(lead.alt)}"><div class="leadbody"><span class="chip">● Top story</span> <span class="chip ghost">${lead.category}</span><h1>${esc(lead.title)}</h1><p>${esc(lead.excerpt)}</p><div class="meta"><span>By <b>FootyBusters Team</b></span><span>${rel(lead.date)}</span><span>${readTime(lead)}</span></div></div></a></article>
 <div class="side">${side.map(p=>`<article class="minicard reveal"><a class="cardlink" href="article/${p.id}/"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="minibody"><span class="chip">${p.category}</span><h3>${esc(p.title)}</h3><div class="meta"><span>${rel(p.date)}</span><span>${readTime(p)}</span></div></div></a></article>`).join('')}</div>`;
 // ticker
-const wireHtml=sorted.map(p=>`<a href="article/${p.id}/">${esc(p.title)}</a>`).join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';document.querySelectorAll('.ticker-copy').forEach((el,i)=>{el.innerHTML=wireHtml;if(i>0)el.querySelectorAll('a').forEach(a=>a.tabIndex=-1);});
+const wireHtml=sorted.slice(0,15).map(p=>`<a href="article/${p.id}/">${esc(p.title)}</a>`).join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';document.querySelectorAll('.ticker-copy').forEach((el,i)=>{el.innerHTML=wireHtml;if(i>0)el.querySelectorAll('a').forEach(a=>a.tabIndex=-1);});const wireInner=document.querySelector('.ticker-inner'),wireCopy=document.querySelector('.ticker-copy');if(wireInner&&wireCopy){const setWireSpeed=()=>{const w=wireCopy.scrollWidth;if(w>0)wireInner.style.animationDuration=Math.max(40,Math.round(w/55))+'s';};requestAnimationFrame(setWireSpeed);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setWireSpeed);}
 // latest grid + filters + see more
 let filter='all',shown=6;
 function renderGrid(){syncPressed('#tabs .tab','filter',filter);const list=sorted.filter(p=>filter==='all'||p.category===filter);
